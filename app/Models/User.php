@@ -59,4 +59,8 @@ class User extends Authenticatable implements JWTSubject
         'id' => 'integer',
     ];
 
+    public function mentoreProfile(){
+        return $this->hasOne(MentorProfile::class);
+    }
+
 }

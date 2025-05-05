@@ -87,7 +87,15 @@
                 <div class="menu-item">
                     <a href="{{ route('admin.conflict_with_coleague.index') }}"
                         class="menu-link  {{ request()->routeIs('admin.conflict_with_coleague.index') ? 'active' : '' }}">
-                        <span class="menu-title">Manage Stress</span>
+                        <span class="menu-title">Conflict with coleagues</span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a href="{{ route('admin.grade_teach.index') }}"
+                        class="menu-link  {{ request()->routeIs('admin.grade_teach.index') ? 'active' : '' }}">
+                        <span class="menu-title">
+                            Grade Teach
+                        </span>
                     </a>
                 </div>
 

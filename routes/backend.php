@@ -4,7 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\Currriculum\CurriculumController;
 use App\Http\Controllers\Web\Backend\ClassManagement\ClassManagementController;
-use App\Http\Controllers\Web\Backend\ConflictWithColeague\ConflictWithColeagueController;
+use App\Http\Controllers\Web\Backend\ConflictWithColleague\ConflictWithColleagueController;
+use App\Http\Controllers\Web\Backend\GradeTeach\GradeTeachController;
 use App\Http\Controllers\Web\Backend\ManageStress\ManageStressController;
 use App\Http\Controllers\Web\Backend\WorkLifeBalance\WorkLifeBalanceController;
 use App\Http\Controllers\Web\Backend\ParentCommunication\ParentCommunicationController;
@@ -58,7 +59,7 @@ Route::controller(ManageStressController::class)->prefix('manage_stress/')->name
     Route::delete('/{id}/destroy', 'destroy')->name('destroy');
     Route::get('/{id}/status', 'statusChange')->name('status');
 });
-Route::controller(ConflictWithColeagueController::class)->prefix('conflict_with_coleague/')->name('admin.conflict_with_coleague.')->group(function () {
+Route::controller(ConflictWithColleagueController::class)->prefix('conflict_with_coleague/')->name('admin.conflict_with_coleague.')->group(function () {
     Route::get('/', 'index')->name('index');
     Route::get('/create', 'create')->name('create');
     Route::post('/store', 'store')->name('store');
@@ -67,4 +68,16 @@ Route::controller(ConflictWithColeagueController::class)->prefix('conflict_with_
     Route::delete('/{id}/destroy', 'destroy')->name('destroy');
     Route::get('/{id}/status', 'statusChange')->name('status');
 });
+
+Route::controller(GradeTeachController::class)->prefix('grade_teach/')->name('admin.grade_teach.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store');
+    Route::get('/{id}/edit', 'edit')->name('edit');
+    Route::put('/{id}/update', 'update')->name('update');
+    Route::delete('/{id}/destroy', 'destroy')->name('destroy');
+    Route::get('/{id}/status', 'statusChange')->name('status');
+});
+
+
 

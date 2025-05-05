@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers\Api\Auth;
 
-use App\Http\Controllers\Controller;
-use App\Mail\ForgotPasswordOtp;
-use App\Models\EmailOtp;
-use Illuminate\Http\Request;
+use Carbon\Carbon;
 use App\Models\User;
-use Illuminate\Support\Facades\Validator;
+use App\Models\EmailOtp;
 use App\Traits\ApiResponse;
+use Illuminate\Http\Request;
+use App\Mail\ForgotPasswordOtp;
+use Tymon\JWTAuth\Facades\JWTAuth;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Carbon\Carbon;
-use Tymon\JWTAuth\Facades\JWTAuth;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 
 class LoginController extends Controller
 {
@@ -47,7 +48,7 @@ class LoginController extends Controller
      * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
      */
 
-    public function userLogin(Request $request) {
+    public function login(Request $request) {
         $validator = Validator::make($request->all(), [
             'email' => 'required|email',
             'password' => 'required'
@@ -59,25 +60,25 @@ class LoginController extends Controller
 
         $credentials = $request->only('email', 'password');
 
-        if (!$token = JWTAuth::attempt($credentials)) {
+        if (! $token = auth('api')->attempt($credentials)) {
             return $this->error([], 'Invalid credentials', 401);
         }
 
-        $user = auth()->user();
-
+        $user = auth('api')->user();
+// return $user;
         $responseData = [
             'id'       => $user->id,
             'name'     => $user->name,
             'email'    => $user->email,
-            'number'    => $user->number,
-            'address'    => $user->address,
-            'lat'    => $user->lat,
-            'long'    => $user->long,
-            'gender'    => $user->gender,
-            'avatar'   => $user->avatar,
-            'provider'   => $user->provider,
-            'provider_id'   => $user->provider_id,
-            'agree_to_terms'   => $user->agree_to_terms,
+            // 'number'    => $user->number,
+            // 'address'    => $user->address,
+            // 'lat'    => $user->lat,
+            // 'long'    => $user->long,
+            // 'gender'    => $user->gender,
+            // 'avatar'   => $user->avatar,
+            // 'provider'   => $user->provider,
+            // 'provider_id'   => $user->provider_id,
+            // 'agree_to_terms'   => $user->agree_to_terms,
             'token'    => $token,
         ];
 
@@ -104,6 +105,7 @@ class LoginController extends Controller
         try {
             // Retrieve the user by email
             $user = User::where('email', $request->input('email'))->first();
+            
 
             $this->sendOtp($user);
 
@@ -176,8 +178,18 @@ class LoginController extends Controller
                 $user->save();
 
                 $verification->delete();
+                $token = JWTAuth::fromUser($user);
 
-                return $this->success($user, 'OTP verified successfully', 200);
+
+                $responseData = [
+                    'id'       => $user->id,
+                    'name'     => $user->name,
+                    'email'    => $user->email,
+                    'role'     => $user->role,
+                    'token'    => $token,
+                ];
+
+                return $this->success($responseData, 'OTP verified successfully', 200);
             } else {
 
                 return $this->error([], 'Invalid or expired OTP', 400);
@@ -199,12 +211,13 @@ class LoginController extends Controller
             'email' => 'required|email|exists:users,email',
             'password' => [
                 'required',
-                'string',
-                'min:8',
-                'confirmed'
+                Password::min(8)
+                    ->letters()
+                    ->mixedCase()
+                    ->symbols()
+                    ->numbers(),
+                'confirmed',
             ],
-        ], [
-            'password.min' => 'The password must be at least 8 characters long.',
         ]);
 
         if ($validator->fails()) {

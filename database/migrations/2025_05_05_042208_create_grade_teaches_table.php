@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('manag_stresses', function (Blueprint $table) {
+        Schema::create('grade_teaches', function (Blueprint $table) {
             $table->id();
             $table->string('title');
             $table->string('status')->default('active')->enum('active', 'inactive');
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('manag_stresses');
+        Schema::dropIfExists('grade_teaches');
     }
 };

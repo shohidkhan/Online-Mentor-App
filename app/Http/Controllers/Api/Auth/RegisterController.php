@@ -14,6 +14,7 @@ use Carbon\Carbon;
 use App\Mail\OTPMail;
 use App\Models\EmailOtp;
 use Tymon\JWTAuth\Facades\JWTAuth;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterController extends Controller
 {
@@ -28,14 +29,14 @@ class RegisterController extends Controller
      */
 
     private function sendOtp($user) {
-        $code = rand(1000, 9999);
+        $code = rand( 1000,  9999);
 
         // Store verification code in the database
         $verification = EmailOtp::updateOrCreate(
             ['user_id' => $user->id],
             [
                 'verification_code' => $code,
-                'expires_at' => Carbon::now()->addMinutes(15)
+                'expires_at' => Carbon::now()->addMinutes(2)
             ]
         );
 
@@ -53,21 +54,20 @@ class RegisterController extends Controller
     public function userRegister(Request $request)
     {
 
+        
+
         $validator = Validator::make($request->all(), [
+            'role' => 'required|in:mentor,mentee',
             'name' => 'required|string|max:255',
-            'gender' => 'required|in:male,female,other',
             'email' => 'required|email|unique:users,email',
-            'number' => 'required|numeric',
             'password' => [
                 'required',
-                'string',
-                'min:8',
-                'confirmed',
+                Password::min(8)
+                    ->letters()
+                    ->mixedCase()
+                    ->symbols()
+                    ->numbers(),
             ],
-            'agree_to_terms' => 'required|boolean'
-        ], [
-            'password.min' => 'The password must be at least 8 characters long.',
-            'gender.in' => 'The selected gender is invalid.',
         ]);
 
         if ($validator->fails()) {
@@ -78,30 +78,23 @@ class RegisterController extends Controller
             // Find the user by ID
             $user = new User();
             $user->name = $request->input('name');
-            $user->gender = $request->input('gender');
             $user->email = $request->input('email');
-            $user->number = $request->input('number');
+            $user->role = $request->input('role');
             $user->password = Hash::make($request->input('password')); // Hash the password
-            $user->agree_to_terms = $request->input('agree_to_terms');
-
             $user->save();
-
-            $token = JWTAuth::fromUser($user);
-
             $this->sendOtp($user);
+            // $token = JWTAuth::fromUser($user);
 
 
-            $responseData = [
-                'id'       => $user->id,
-                'name'     => $user->name,
-                'email'    => $user->email,
-                'number'    => $user->number,
-                'gender'    => $user->gender,
-                'agree_to_terms'   => $user->agree_to_terms,
-                'token'    => $token,
-            ];
+            // $responseData = [
+            //     'id'       => $user->id,
+            //     'name'     => $user->name,
+            //     'email'    => $user->email,
+            //     'role'     => $user->role,
+            //     'token'    => $token,
+            // ];
 
-            return $this->success($responseData, 'Verification email sent', 201);
+            return $this->success([], '4 digit otp sent to your email please check and verify your email', 200);
         } catch (\Exception $e) {
             return $this->error([], $e->getMessage(), 500);
         }
@@ -141,8 +134,18 @@ class RegisterController extends Controller
                 $user->save();
 
                 $verification->delete();
+                $token = JWTAuth::fromUser($user);
 
-                return $this->success($user, 'OTP verified successfully', 200);
+
+                $responseData = [
+                    'id'       => $user->id,
+                    'name'     => $user->name,
+                    'email'    => $user->email,
+                    'role'     => $user->role,
+                    'token'    => $token,
+                ];
+
+                return $this->success($responseData, 'OTP verified successfully', 200);
             } else {
 
                 return $this->error([], 'Invalid or expired OTP', 400);

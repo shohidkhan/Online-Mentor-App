@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Web\Backend\ManageStress;
 
 use Illuminate\Http\Request;
-use App\Models\ManagStress;
 use App\Http\Controllers\Controller;
+use App\Models\ManagingStress;
 use Yajra\DataTables\Facades\DataTables;
 
 class ManageStressController extends Controller
@@ -13,7 +13,7 @@ class ManageStressController extends Controller
 
     public function index(Request $request){
         if($request->ajax()){
-            $data=ManagStress::latest();
+            $data=ManagingStress::latest();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -55,12 +55,12 @@ class ManageStressController extends Controller
         $validate=$request->validate([
             'title'=> 'required|string',
         ]);
-        ManagStress::create($validate);
+        ManagingStress::create($validate);
         return to_route('admin.manage_stress.index')->with('success','mange stress sreated successfully');
     }
 
     public function edit($id){
-        $data = ManagStress::find($id);
+        $data = ManagingStress::find($id);
         return view('backend.layouts.manage_stress.edit',compact('data'));
     }
 
@@ -68,12 +68,12 @@ class ManageStressController extends Controller
         $validate=$request->validate([
             'title'=> 'required|string',
         ]);
-        ManagStress::find($id)->update($validate);
+        ManagingStress::find($id)->update($validate);
         return to_route('admin.manage_stress.index')->with('success','mange stress updated successfully');
     }
 
     public function destroy($id){
-         $data=ManagStress::findOrFail($id);
+         $data=ManagingStress::findOrFail($id);
          $data->delete();
         return response()->json([
             'status' => 200,
@@ -84,7 +84,7 @@ class ManageStressController extends Controller
 
 
     public function statusChange($id){
-        $data=ManagStress::find($id);
+        $data=ManagingStress::find($id);
         $staus = $data->status == 'active' ? 'inactive' : 'active';
         $data->update(['status' => $staus]);
         return response()->json([

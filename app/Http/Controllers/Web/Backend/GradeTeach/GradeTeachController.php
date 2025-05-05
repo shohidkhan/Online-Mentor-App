@@ -1,19 +1,20 @@
 <?php
 
-namespace App\Http\Controllers\Web\Backend\ConflictWithColeague;
+namespace App\Http\Controllers\Web\Backend\GradeTeach;
+
 
 use Illuminate\Http\Request;
-use App\Models\ConflictWithColeague;
+use App\Models\GradeTeach;
 use App\Http\Controllers\Controller;
 use Yajra\DataTables\Facades\DataTables;
 
-class ConflictWithColeagueController extends Controller
+class GradeTeachController extends Controller
 {
     //
 
     public function index(Request $request){
         if($request->ajax()){
-            $data=ConflictWithColeague::latest();
+            $data=GradeTeach::latest();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -33,7 +34,7 @@ class ConflictWithColeagueController extends Controller
                 })
                 ->addColumn('action',function($data){
                     return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                              <a href="' . route('admin.conflict_with_coleague.edit', ['id' => $data->id]) . '" type="button" class="btn btn-primary text-white" title="Edit">
+                              <a href="' . route('admin.grade_teach.edit', ['id' => $data->id]) . '" type="button" class="btn btn-primary text-white" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
                               <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="btn btn-danger text-white" title="Delete">
@@ -44,52 +45,58 @@ class ConflictWithColeagueController extends Controller
                 ->rawColumns(['title', 'status', 'action'])
                 ->make();
         }
-        return view('backend.layouts.conflict_with_coleague.index');
+        return view('backend.layouts.grade_teach.index');
     }
 
     public  function create(){
-        return view('backend.layouts.conflict_with_coleague.create');
+        return view('backend.layouts.grade_teach.create');
     }
 
     public function store(Request $request){
         $validate=$request->validate([
             'title'=> 'required|string',
         ]);
-        ConflictWithColeague::create($validate);
-        return to_route('admin.conflict_with_coleague.index')->with('success','conflict with oleague sreated successfully');
+        GradeTeach::create($validate);
+        return to_route('admin.grade_teach.index')->with('success','grade teach sreated successfully');
     }
 
     public function edit($id){
-        $data = ConflictWithColeague::find($id);
-        return view('backend.layouts.conflict_with_coleague.edit',compact('data'));
+        $data = GradeTeach::find($id);
+        return view('backend.layouts.grade_teach.edit',compact('data'));
     }
 
     public function update(Request $request, $id){
         $validate=$request->validate([
             'title'=> 'required|string',
         ]);
-        ConflictWithColeague::find($id)->update($validate);
-        return to_route('admin.conflict_with_coleague.index')->with('success','conflict with oleague updated successfully');
+        $gradeteach=GradeTeach::findOrFail($id);
+        $gradeteach->update($validate);
+        return to_route('admin.grade_teach.index')->with('success','grade teach updated successfully');
     }
 
     public function destroy($id){
-         $data=ConflictWithColeague::findOrFail($id);
+         $data=GradeTeach::findOrFail($id);
          $data->delete();
         return response()->json([
             'status' => 200,
-            'message' => 'conflict with oleague deleted Successfully'
+            'message' => 'grade teach deleted Successfully'
 
         ]);
     }
 
 
     public function statusChange($id){
-        $data=ConflictWithColeague::find($id);
-        $staus = $data->status == 'active' ? 'inactive' : 'active';
-        $data->update(['status' => $staus]);
+        $data=GradeTeach::findOrFail($id);
+        if($data->status == 'active'){
+            $data->status = 'inactive';
+        }else{
+            $data->status = 'active';
+        }
+        $data->save();
+        // $data->update(['status' => $status]);
         return response()->json([
             'status' => 200,
-            'message' => 'conflict with oleague status Changed Successfully'
+            'message' => 'Grade Teach Status Changed Successfully'
         ]);
     }
 }

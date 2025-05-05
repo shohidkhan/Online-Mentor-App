@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class MentorProfile extends Model
+{
+    //
+    protected $fillable = [
+        'user_id',
+        'hourly_fee',
+        'verification_status',
+        'curriculum_id',
+        'class_management_id',
+        'parent_communication_id',
+        'work_life_balance_id',
+        'managing_stress_id',
+        'conflict_with_colleagues_id',
+        'other',
+        'experties',
+        'area_mentorship',
+        'years_of_experience',
+        'language'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function curriculum()
+    {
+        return $this->belongsTo(Curriculum::class);
+    }
+    public function classManagement()
+    {
+        return $this->belongsTo(ClassManagement::class);
+    }
+    public function parentCommunication()
+    {
+        return $this->belongsTo(ParentCommunication::class);
+    }
+    public function workLifeBalance()
+    {
+        return $this->belongsTo(WorkLifeBalance::class);
+    }
+    public function managingStress()
+    {
+        return $this->belongsTo(ManagingStress::class);
+    }
+    public function conflictWithColleagues()
+    {
+        return $this->belongsTo(ConflictWithColleague::class);
+    }
+    
+}
