@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'Create mange stress')
+@section('title', 'Create Manage Stress')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -21,7 +21,7 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> mange stress </li>
+                    <li class="breadcrumb-item text-muted"> Create Manage Stress </li>
 
                 </ul>
                 <!--end::Breadcrumb-->

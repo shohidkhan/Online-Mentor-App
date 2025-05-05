@@ -54,50 +54,7 @@
                     </div>
                 </div>
 
-                <div class="menu-item">
-                    <a href="{{ route('admin.curriculum.index') }}"
-                        class="menu-link  {{ request()->routeIs('admin.curriculum.index') ? 'active' : '' }}">
-                        <span class="menu-title">Curriculums</span>
-                    </a>
-                </div>
-                <div class="menu-item">
-                    <a href="{{ route('admin.class_management.index') }}"
-                        class="menu-link  {{ request()->routeIs('admin.class_management.index') ? 'active' : '' }}">
-                        <span class="menu-title">Class Management</span>
-                    </a>
-                </div>
-                <div class="menu-item">
-                    <a href="{{ route('admin.parent_communication.index') }}"
-                        class="menu-link  {{ request()->routeIs('admin.parent_communication.index') ? 'active' : '' }}">
-                        <span class="menu-title">Parent Communication</span>
-                    </a>
-                </div>
-                <div class="menu-item">
-                    <a href="{{ route('admin.work_life_balance.index') }}"
-                        class="menu-link  {{ request()->routeIs('admin.work_life_balance.index') ? 'active' : '' }}">
-                        <span class="menu-title">work life balance</span>
-                    </a>
-                </div>
-                <div class="menu-item">
-                    <a href="{{ route('admin.manage_stress.index') }}"
-                        class="menu-link  {{ request()->routeIs('admin.manage_stress.index') ? 'active' : '' }}">
-                        <span class="menu-title">Manage Stress</span>
-                    </a>
-                </div>
-                <div class="menu-item">
-                    <a href="{{ route('admin.conflict_with_coleague.index') }}"
-                        class="menu-link  {{ request()->routeIs('admin.conflict_with_coleague.index') ? 'active' : '' }}">
-                        <span class="menu-title">Conflict with coleagues</span>
-                    </a>
-                </div>
-                <div class="menu-item">
-                    <a href="{{ route('admin.grade_teach.index') }}"
-                        class="menu-link  {{ request()->routeIs('admin.grade_teach.index') ? 'active' : '' }}">
-                        <span class="menu-title">
-                            Grade Teach
-                        </span>
-                    </a>
-                </div>
+                
 
                 <div data-kt-menu-trigger="click"
                     class="menu-item {{ request()->routeIs(['profile.setting', 'system.index', 'mail.setting', 'social.index', 'dynamic_page.*']) ? 'active show' : '' }} menu-accordion">
@@ -156,8 +113,85 @@
                         </div>
                         
                     </div>
+                </div>
 
-                    
+                <div data-kt-menu-trigger="click"
+                    class="menu-item {{ request()->routeIs(['admin.curriculum.index', 'admin.class_management.index', 'admin.parent_communication.index', 'admin.work_life_balance.index', 'admin.manage_stress.index','admin.conflict_with_coleague.index','admin.grade_teach.index']) ? 'active show' : '' }} menu-accordion">
+                    <span class="menu-link">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-bolt" style="font-size: 20px"></i>
+                            
+                        </span>
+                        <span class="menu-title">Select All To Apply</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('admin.curriculum.index') }}"
+                                class="menu-link  {{ request()->routeIs('admin.curriculum.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Curriculums</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('admin.class_management.index') }}"
+                                class="menu-link  {{ request()->routeIs('admin.class_management.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Class Management</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('admin.parent_communication.index') }}"
+                                class="menu-link  {{ request()->routeIs('admin.parent_communication.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Parent Communication</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('admin.work_life_balance.index') }}"
+                                class="menu-link  {{ request()->routeIs('admin.work_life_balance.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Work Life Balance</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('admin.manage_stress.index') }}"
+                                class="menu-link  {{ request()->routeIs('admin.manage_stress.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Manage Stress</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('admin.conflict_with_coleague.index') }}"
+                                class="menu-link  {{ request()->routeIs('admin.conflict_with_coleague.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Conflict with coleagues</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('admin.grade_teach.index') }}"
+                                class="menu-link  {{ request()->routeIs('admin.grade_teach.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">
+                                    Grade Teach
+                                </span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

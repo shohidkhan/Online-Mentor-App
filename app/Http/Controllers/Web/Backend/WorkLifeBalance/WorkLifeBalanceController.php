@@ -56,7 +56,7 @@ class WorkLifeBalanceController extends Controller
             'title'=> 'required|string',
         ]);
         WorkLifebalance::create($validate);
-        return to_route('admin.work_life_balance.index')->with('success','Work Life balance Created Successfully');
+        return to_route('admin.work_life_balance.index')->with('t-success','Work Life balance Created Successfully');
     }
 
     public function edit($id){
@@ -69,7 +69,7 @@ class WorkLifeBalanceController extends Controller
             'title'=> 'required|string',
         ]);
         WorkLifebalance::find($id)->update($validate);
-        return to_route('admin.work_life_balance.index')->with('success','Work Life balance Updated Successfully');
+        return to_route('admin.work_life_balance.index')->with('t-success','Work Life balance Updated Successfully');
     }
 
     public function destroy($id){
@@ -85,11 +85,24 @@ class WorkLifeBalanceController extends Controller
 
     public function statusChange($id){
         $data=WorkLifebalance::find($id);
-        $staus = $data->status == 'active' ? 'inactive' : 'active';
-        $data->update(['status' => $staus]);
-        return response()->json([
-            'status' => 200,
-            'message' => 'Work Life balance Status Changed Successfully'
-        ]);
+        if ($data->status == 'active') {
+            $data->status = 'inactive';
+            $data->save();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unpublished Successfully.',
+                'data'    => $data,
+            ]);
+        } else {
+            $data->status = 'active';
+            $data->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Published Successfully.',
+                'data'    => $data,
+            ]);
+        }
     }
 }

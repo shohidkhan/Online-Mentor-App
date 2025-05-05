@@ -61,7 +61,7 @@ class CurriculumController extends Controller
             'title'=> 'required|string',
         ]);
         Curriculum::create($validate);
-        return to_route('admin.curriculum.index')->with('success','Curriculum Created Successfully');
+        return to_route('admin.curriculum.index')->with('t-success','Curriculum Created Successfully');
     }
 
     public function edit($id){
@@ -74,7 +74,7 @@ class CurriculumController extends Controller
             'title'=> 'required|string',
         ]);
         Curriculum::find($id)->update($validate);
-        return to_route('admin.curriculum.index')->with('success','Curriculum Updated Successfully');
+        return to_route('admin.curriculum.index')->with('t-success','Curriculum Updated Successfully');
     }
 
     public function destroy($id){
@@ -91,11 +91,24 @@ class CurriculumController extends Controller
 
     public function statusChange($id){
         $data=Curriculum::find($id);
-        $staus = $data->status == 'active' ? 'inactive' : 'active';
-        $data->update(['status' => $staus]);
-        return response()->json([
-            'status' => 200,
-            'message' => 'Curriculum Status Changed Successfully'
-        ]);
+        if ($data->status == 'active') {
+            $data->status = 'inactive';
+            $data->save();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unpublished Successfully.',
+                'data'    => $data,
+            ]);
+        } else {
+            $data->status = 'active';
+            $data->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Published Successfully.',
+                'data'    => $data,
+            ]);
+        }
     }
 }

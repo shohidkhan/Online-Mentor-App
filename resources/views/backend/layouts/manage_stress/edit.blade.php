@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'upate mange stress')
+@section('title', 'Update Manage Stress')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -20,7 +20,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary">
                             Home </a>
                     </li>
-                    <li class="breadcrumb-item text-muted"> mange stress </li>
+                    <li class="breadcrumb-item text-muted"> Edit  Manage Stress</li>
 
                 </ul>
                 <!--end::Breadcrumb-->

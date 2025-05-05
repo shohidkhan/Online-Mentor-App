@@ -57,7 +57,7 @@ class GradeTeachController extends Controller
             'title'=> 'required|string',
         ]);
         GradeTeach::create($validate);
-        return to_route('admin.grade_teach.index')->with('success','grade teach sreated successfully');
+        return to_route('admin.grade_teach.index')->with('t-success','grade teach sreated successfully');
     }
 
     public function edit($id){
@@ -71,7 +71,7 @@ class GradeTeachController extends Controller
         ]);
         $gradeteach=GradeTeach::findOrFail($id);
         $gradeteach->update($validate);
-        return to_route('admin.grade_teach.index')->with('success','grade teach updated successfully');
+        return to_route('admin.grade_teach.index')->with('t-success','grade teach updated successfully');
     }
 
     public function destroy($id){
@@ -87,16 +87,26 @@ class GradeTeachController extends Controller
 
     public function statusChange($id){
         $data=GradeTeach::findOrFail($id);
-        if($data->status == 'active'){
+        if ($data->status == 'active') {
             $data->status = 'inactive';
-        }else{
+            $data->save();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unpublished Successfully.',
+                'data'    => $data,
+            ]);
+        } else {
             $data->status = 'active';
+            $data->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Published Successfully.',
+                'data'    => $data,
+            ]);
         }
-        $data->save();
         // $data->update(['status' => $status]);
-        return response()->json([
-            'status' => 200,
-            'message' => 'Grade Teach Status Changed Successfully'
-        ]);
+       
     }
 }

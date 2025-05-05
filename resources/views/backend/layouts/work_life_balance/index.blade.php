@@ -1,7 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'parent communication')
-
+@section('title', 'Work Life Balance')
 @section('content')
     <!--begin::Toolbar-->
     <div class="toolbar" id="kt_toolbar">
@@ -38,7 +37,7 @@
                 <div class="card p-5">
                     <div class="card-style mb-30">
                         <div class="d-flex justify-content-end mb-3">
-                            <a href="{{ route('admin.work_life_balance.create') }}" class="btn btn-primary">Add New
+                            <a href="{{ route('admin.work_life_balance.create') }}" class="btn btn-primary">Add New Work Life Balance
                                 Page</a>
                         </div>
                         <div class="table-wrapper table-responsive">

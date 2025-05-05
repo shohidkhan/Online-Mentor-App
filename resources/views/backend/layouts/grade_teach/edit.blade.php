@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'Upate Grade Teach')
+@section('title', 'Update Grade Teach')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -20,7 +20,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary">
                             Home </a>
                     </li>
-                    <li class="breadcrumb-item text-muted"> grade teach </li>
+                    <li class="breadcrumb-item text-muted"> Edit Grade Teach </li>
 
                 </ul>
                 <!--end::Breadcrumb-->

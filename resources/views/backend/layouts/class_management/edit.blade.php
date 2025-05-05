@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'upate class management')
+@section('title', 'Upate Class Management')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -21,8 +21,7 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Setting </li>
-                    <li class="breadcrumb-item text-muted"> Dynamic Page </li>
+                    <li class="breadcrumb-item text-muted"> Edit Class Management </li>
 
                 </ul>
                 <!--end::Breadcrumb-->

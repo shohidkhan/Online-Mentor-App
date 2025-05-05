@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'class management')
+@section('title', 'Class Management')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -38,15 +38,15 @@
                 <div class="card p-5">
                     <div class="card-style mb-30">
                         <div class="d-flex justify-content-end mb-3">
-                            <a href="{{ route('admin.class_management.create') }}" class="btn btn-primary">Add New
-                                Page</a>
+                            <a href="{{ route('admin.class_management.create') }}" class="btn btn-primary">Add New Class Management
+                                </a>
                         </div>
                         <div class="table-wrapper table-responsive">
                             <table id="data-table" class="table">
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>class_management Title</th>
+                                        <th> Title</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>

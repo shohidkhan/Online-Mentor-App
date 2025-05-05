@@ -56,7 +56,7 @@ class ConflictWithColleagueController extends Controller
             'title'=> 'required|string',
         ]);
         ConflictWithColleague::create($validate);
-        return to_route('admin.conflict_with_coleague.index')->with('success','conflict with oleague sreated successfully');
+        return to_route('admin.conflict_with_coleague.index')->with('t-success','conflict with oleague sreated successfully');
     }
 
     public function edit($id){
@@ -69,7 +69,7 @@ class ConflictWithColleagueController extends Controller
             'title'=> 'required|string',
         ]);
         ConflictWithColleague::find($id)->update($validate);
-        return to_route('admin.conflict_with_coleague.index')->with('success','conflict with oleague updated successfully');
+        return to_route('admin.conflict_with_coleague.index')->with('t-success','conflict with oleague updated successfully');
     }
 
     public function destroy($id){
@@ -85,11 +85,24 @@ class ConflictWithColleagueController extends Controller
 
     public function statusChange($id){
         $data=ConflictWithColleague::find($id);
-        $staus = $data->status == 'active' ? 'inactive' : 'active';
-        $data->update(['status' => $staus]);
-        return response()->json([
-            'status' => 200,
-            'message' => 'conflict with oleague status Changed Successfully'
-        ]);
+        if ($data->status == 'active') {
+            $data->status = 'inactive';
+            $data->save();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unpublished Successfully.',
+                'data'    => $data,
+            ]);
+        } else {
+            $data->status = 'active';
+            $data->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Published Successfully.',
+                'data'    => $data,
+            ]);
+        }
     }
 }

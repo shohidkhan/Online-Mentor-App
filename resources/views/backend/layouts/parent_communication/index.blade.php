@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'parent communication')
+@section('title', 'Parent Communication')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -21,7 +21,7 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> parent communication </li>
+                    <li class="breadcrumb-item text-muted"> Parent Communication </li>
                     
 
                 </ul>
@@ -38,7 +38,7 @@
                 <div class="card p-5">
                     <div class="card-style mb-30">
                         <div class="d-flex justify-content-end mb-3">
-                            <a href="{{ route('admin.parent_communication.create') }}" class="btn btn-primary">Add New
+                            <a href="{{ route('admin.parent_communication.create') }}" class="btn btn-primary">Add New parent Communication</a>
                                 Page</a>
                         </div>
                         <div class="table-wrapper table-responsive">
@@ -46,7 +46,7 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th> Title</th>
+                                        <th>Title</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>

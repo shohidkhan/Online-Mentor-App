@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'grade Teach')
+@section('title', 'Grade Teach')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -21,7 +21,7 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> grade teach </li>
+                    <li class="breadcrumb-item text-muted"> Grade Teach </li>
                     
 
                 </ul>
@@ -38,8 +38,8 @@
                 <div class="card p-5">
                     <div class="card-style mb-30">
                         <div class="d-flex justify-content-end mb-3">
-                            <a href="{{ route('admin.grade_teach.create') }}" class="btn btn-primary">Add New
-                                Page</a>
+                            <a href="{{ route('admin.grade_teach.create') }}" class="btn btn-primary">Add New Grade Teach
+                                </a>
                         </div>
                         <div class="table-wrapper table-responsive">
                             <table id="data-table" class="table">
