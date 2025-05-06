@@ -17,5 +17,12 @@ class DatabaseSeeder extends Seeder
         $this->call(SocialMediaSeeder::class);
         $this->call(SystemSettingSeeder::class);
         $this->call(DynamicPageSeeder::class);
+        $this->call(CurriculumSeeder::class);
+        $this->call(ClassManagementSeeder::class);
+        $this->call(ParentCommunicationSeeder::class);
+        $this->call(ManagingStressSeeder::class);
+        $this->call(GradeTeachSeeder::class);
+        $this->call(WorkLifeBalanceSeeder::class);
+        $this->call(ConflictWithColleagueSeeder::class);
     }
 }

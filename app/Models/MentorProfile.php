@@ -54,4 +54,16 @@ class MentorProfile extends Model
         return $this->belongsTo(ConflictWithColleague::class);
     }
     
+
+    // make one to many relationship with mentorship schedule
+    public function mentorshipSchedules()
+    {
+        return $this->hasMany(MentorshipSchedule::class);
+    }
+
+    //make one to many relationship with mentor topic
+    public function mentorTopics()
+    {
+        return $this->hasMany(MentorTopic::class);
+    }
 }
