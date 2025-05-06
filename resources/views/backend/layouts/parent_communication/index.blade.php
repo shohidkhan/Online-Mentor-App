@@ -39,7 +39,7 @@
                     <div class="card-style mb-30">
                         <div class="d-flex justify-content-end mb-3">
                             <a href="{{ route('admin.parent_communication.create') }}" class="btn btn-primary">Add New parent Communication</a>
-                                Page</a>
+                               
                         </div>
                         <div class="table-wrapper table-responsive">
                             <table id="data-table" class="table">

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\Backend\Faq\FaqController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\Currriculum\CurriculumController;
@@ -70,6 +71,15 @@ Route::controller(ConflictWithColleagueController::class)->prefix('conflict_with
 });
 
 Route::controller(GradeTeachController::class)->prefix('grade_teach/')->name('admin.grade_teach.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store');
+    Route::get('/{id}/edit', 'edit')->name('edit');
+    Route::put('/{id}/update', 'update')->name('update');
+    Route::delete('/{id}/destroy', 'destroy')->name('destroy');
+    Route::get('/{id}/status', 'statusChange')->name('status');
+});
+Route::controller(FaqController::class)->prefix('faq/')->name('admin.faq.')->group(function () {
     Route::get('/', 'index')->name('index');
     Route::get('/create', 'create')->name('create');
     Route::post('/store', 'store')->name('store');
