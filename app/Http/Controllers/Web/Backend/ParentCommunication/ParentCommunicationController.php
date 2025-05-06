@@ -56,7 +56,7 @@ class ParentCommunicationController extends Controller
             'title'=> 'required|string',
         ]);
         ParentCommunication::create($validate);
-        return to_route('admin.parent_communication.index')->with('success','parent communication Created Successfully');
+        return to_route('admin.parent_communication.index')->with('t-success','parent communication Created Successfully');
     }
 
     public function edit($id){
@@ -69,7 +69,7 @@ class ParentCommunicationController extends Controller
             'title'=> 'required|string',
         ]);
         ParentCommunication::find($id)->update($validate);
-        return to_route('admin.parent_communication.index')->with('success','parent communication Updated Successfully');
+        return to_route('admin.parent_communication.index')->with('t-success','parent communication Updated Successfully');
     }
 
     public function destroy($id){
@@ -85,11 +85,24 @@ class ParentCommunicationController extends Controller
 
     public function statusChange($id){
         $data=ParentCommunication::find($id);
-        $staus = $data->status == 'active' ? 'inactive' : 'active';
-        $data->update(['status' => $staus]);
-        return response()->json([
-            'status' => 200,
-            'message' => 'class management Status Changed Successfully'
-        ]);
+        if ($data->status == 'active') {
+            $data->status = 'inactive';
+            $data->save();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unpublished Successfully.',
+                'data'    => $data,
+            ]);
+        } else {
+            $data->status = 'active';
+            $data->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Published Successfully.',
+                'data'    => $data,
+            ]);
+        }
     }
 }

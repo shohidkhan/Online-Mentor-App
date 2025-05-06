@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'Create grade Teach')
+@section('title', 'Create Grade Teach')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -21,7 +21,7 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> grade teach </li>
+                    <li class="breadcrumb-item text-muted">Create Grade Teach </li>
 
                 </ul>
                 <!--end::Breadcrumb-->

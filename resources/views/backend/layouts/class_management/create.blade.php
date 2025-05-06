@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'Create class management')
+@section('title', 'Create Class Management')
 
 @section('content')
     <!--begin::Toolbar-->

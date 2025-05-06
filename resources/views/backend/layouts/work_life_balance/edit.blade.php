@@ -20,7 +20,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary">
                             Home </a>
                     </li>
-                    <li class="breadcrumb-item text-muted"> work life balance </li>
+                    <li class="breadcrumb-item text-muted">Edit  Work Life Balance </li>
 
                 </ul>
                 <!--end::Breadcrumb-->

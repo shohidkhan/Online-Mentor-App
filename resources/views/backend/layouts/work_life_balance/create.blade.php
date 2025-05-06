@@ -21,7 +21,7 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> work life balance </li>
+                    <li class="breadcrumb-item text-muted"> Create Work Life Balance </li>
 
                 </ul>
                 <!--end::Breadcrumb-->

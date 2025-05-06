@@ -56,7 +56,7 @@ class ManageStressController extends Controller
             'title'=> 'required|string',
         ]);
         ManagingStress::create($validate);
-        return to_route('admin.manage_stress.index')->with('success','mange stress sreated successfully');
+        return to_route('admin.manage_stress.index')->with('t-success','mange stress sreated successfully');
     }
 
     public function edit($id){
@@ -69,7 +69,7 @@ class ManageStressController extends Controller
             'title'=> 'required|string',
         ]);
         ManagingStress::find($id)->update($validate);
-        return to_route('admin.manage_stress.index')->with('success','mange stress updated successfully');
+        return to_route('admin.manage_stress.index')->with('t-success','mange stress updated successfully');
     }
 
     public function destroy($id){
@@ -85,11 +85,24 @@ class ManageStressController extends Controller
 
     public function statusChange($id){
         $data=ManagingStress::find($id);
-        $staus = $data->status == 'active' ? 'inactive' : 'active';
-        $data->update(['status' => $staus]);
-        return response()->json([
-            'status' => 200,
-            'message' => 'mange stress status Changed Successfully'
-        ]);
+        if ($data->status == 'active') {
+            $data->status = 'inactive';
+            $data->save();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unpublished Successfully.',
+                'data'    => $data,
+            ]);
+        } else {
+            $data->status = 'active';
+            $data->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Published Successfully.',
+                'data'    => $data,
+            ]);
+        }
     }
 }

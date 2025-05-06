@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'mange stress')
+@section('title', 'Manage Stress')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -21,7 +21,7 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> manage stress </li>
+                    <li class="breadcrumb-item text-muted"> Manage Stress </li>
                     
 
                 </ul>
@@ -38,7 +38,7 @@
                 <div class="card p-5">
                     <div class="card-style mb-30">
                         <div class="d-flex justify-content-end mb-3">
-                            <a href="{{ route('admin.manage_stress.create') }}" class="btn btn-primary">Add New
+                            <a href="{{ route('admin.manage_stress.create') }}" class="btn btn-primary">Add New Manage Stress
                                 Page</a>
                         </div>
                         <div class="table-wrapper table-responsive">

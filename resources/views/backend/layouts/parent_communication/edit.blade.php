@@ -1,6 +1,6 @@
 @extends('backend.app')
 
-@section('title', 'upate parent communication')
+@section('title', 'Upate Parent Communication')
 
 @section('content')
     <!--begin::Toolbar-->
@@ -20,7 +20,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary">
                             Home </a>
                     </li>
-                    <li class="breadcrumb-item text-muted"> parent communication </li>
+                    <li class="breadcrumb-item text-muted">Edit Parent Communication </li>
 
                 </ul>
                 <!--end::Breadcrumb-->

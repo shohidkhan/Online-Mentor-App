@@ -21,8 +21,7 @@
                             Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Setting </li>
-                    <li class="breadcrumb-item text-muted"> Dynamic Page </li>
+                    <li class="breadcrumb-item text-muted"> Edit Curriculum </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
