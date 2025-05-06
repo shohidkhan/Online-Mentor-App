@@ -25,8 +25,8 @@ class DynamicPageController extends Controller {
     public function index(Request $request): View | JsonResponse {
         if ($request->ajax()) {
 
-            $data = DynamicPage::latest();
-            dd($data);
+            $data = DynamicPage::latest()->get();
+            
             if (!empty($request->input('search.value'))) {
                 $searchTerm = $request->input('search.value');
                 $data->where('page_title', 'LIKE', "%$searchTerm%");
