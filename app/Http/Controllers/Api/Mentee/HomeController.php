@@ -11,26 +11,33 @@ class HomeController extends Controller
 {
     use ApiResponse;
 
-    public function index (){
-        $mentors = User::where('role', 'mentor')
-                        ->whereHas('mentoreProfile',function($query){
-                            $query->has('mentorshipSchedules');
-                        })
-                        ->with('mentoreProfile','mentoreProfile.mentorshipSchedules','mentoreProfile.mentorshipSchedules.scheduleTimeSlots')
-                        ->get();
+    public function index (Request $request){
 
-        if($mentors->isEmpty()){
+        $query = User::query()->with(
+            'mentoreProfile',
+            'mentoreProfile.mentorshipSchedules',
+            'mentoreProfile.mentorshipSchedules.scheduleTimeSlots'
+        );
+
+        if ($request->has("search") && $request->search != null) {
+            $query->where("name", "like", "%" . $request->search . "%");
+        }
+        $query->wherehas("mentoreProfile.mentorshipSchedules");
+        
+        $data=$query->get();
+        
+        if($data->isEmpty()){
             return $this->error([],'No mentors found',404);
         }
 
-        return $this->success($mentors,'Mentors found successfully',200);
+        return $this->success($data,'Mentors found successfully',200);
     }
 
     public function mentoreDetails($id){
         $mentor=User::where('id',$id)
-                    ->with('mentoreProfile','mentoreProfile.mentorshipSchedules','mentoreProfile.mentorshipSchedules.scheduleTimeSlots')
+                    ->with('mentoreProfile','mentoreProfile.mentorshipSchedules','mentoreProfile.mentorTopics','mentoreProfile.mentorshipSchedules.scheduleTimeSlots')
                     ->first();
-                    
+
         if(!$mentor){
             return $this->error([],'Mentor details not found',404);
         }
