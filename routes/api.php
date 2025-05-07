@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\ClassManagement\ClassManagementController;
 use App\Http\Controllers\Api\WorkLifeBalance\WorkLifeBalanceController;
 use App\Http\Controllers\Api\ParentCommunication\ParentCommunicationController;
 use App\Http\Controllers\Api\ConflictWithColleague\ConflictWithColleagueController;
+use App\Http\Controllers\Api\Mentee\HomeController;
 use App\Http\Controllers\Api\MentorshipSchedule\MentorshipScheduleController;
 use App\Http\Controllers\Api\MentorTopic\MentorTopicController;
 
@@ -66,6 +67,12 @@ Route::middleware('auth:api')->group(function () {
     Route::controller(MentorTopicController::class)->group(function(){
         Route::get("/mentor_topic",  'index')->name('mentor_topic.index');
         Route::post("/mentor_topic_store",  'store')->name('mentor_topic.store');
+    });
+
+
+    Route::controller(HomeController::class)->middleware(['mentee'])->group(function(){
+        Route::get('/home/mentors','index')->name('home_mentors.index');
+        Route::get('/home/mentors/details/{id}','mentoreDetails')->name('home_mentors_details.show');
     });
    
 });
