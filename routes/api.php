@@ -27,32 +27,47 @@ use App\Http\Controllers\Api\MentorTopic\MentorTopicController;
 */
 
 
-Route::post('/user/register', [RegisterController::class, 'userRegister'])->name('user.register');
-Route::post('/user/login', [LoginController::class,'login'])->name('user.login');
-Route::post('/otp/verify', [RegisterController::class,'otpVarify'])->name('user.verify');
-Route::post('/user/otp/resend', [RegisterController::class,'otpResend'])->name('user.otp.resend');
+//Register Routes
+Route::controller(RegisterController::class)->group(function(){
+    Route::post('/user/register', 'userRegister')->name('user.register');
+    Route::post('/otp/verify', 'otpVarify')->name('user.verify');
+    Route::post('/user/otp/resend', 'otpResend')->name('user.otp.resend');
+});
+
 
 //otp send route for reset password
-Route::post("/verify/otp/send", [LoginController::class,'emailVarify'])->name('user.otp.send');
-Route::post('/otp/verify/reset', [LoginController::class,'otpVarify'])->name('user.otp.verify');
-Route::post('/otp/resend', [LoginController::class,'otpResend'])->name('user.otp.resend.password');
+Route::controller(LoginController::class)->group(function(){
+    Route::post('/user/login', 'login')->name('user.login');
+    Route::post("/verify/otp/send", 'emailVarify')->name('user.otp.send');
+    Route::post('/otp/verify/reset', 'otpVarify')->name('user.otp.verify');
+    Route::post('/otp/resend', 'otpResend')->name('user.otp.resend.password');
+});
+
 
 Route::middleware('auth:api')->group(function () {
-   
-    Route::put('/user/profile/update',[UserController::class,'userUpdate'])->name('user.update');
-    Route::get('/user/data',[UserController::class,'userData'])->name('user.data');
-    Route::post('/user/logout', [UserController::class,'logout'])->name('user.logout');
-    Route::post('password/reset', [LoginController::class,'resetPassword'])->name('user.password.reset');
-    // mentorship schedule post routes
-    Route::post('/store_mentorship_schedule', [MentorshipScheduleController::class, 'store'])->name('mentorship_schedule.store');
-    Route::get("/show_mentorship_schedule/{date}", [MentorshipScheduleController::class, 'show'])->name('mentorship_schedule.show');
-    Route::put("/edit_schedule_time/{id}",[MentorshipScheduleController::class,"update"])->name("edit_schedule_time.update");
-    Route::delete("/delete_schedule_time/{id}",[MentorshipScheduleController::class,"destroy"])->name("delete_schedule_time.destroy");
+    Route::controller(UserController::class)->group(function(){
+        Route::put('/user/profile/update',[UserController::class,'userUpdate'])->name('user.update');
+        Route::get('/user/data','userData')->name('user.data');
+        Route::post('/user/logout', 'logout')->name('user.logout');
+        Route::post('password/reset', 'resetPassword')->name('user.password.reset');
 
+        Route::put("/user/update_password", 'updatePassword')->name('user_update.password');
+    });
+
+    // mentorship schedule post routes
+    Route::controller(MentorshipScheduleController::class)->group(function(){
+        Route::post('/store_mentorship_schedule',  'store')->name('mentorship_schedule.store');
+        Route::get("/show_mentorship_schedule/{date}",  'show')->name('mentorship_schedule.show');
+        Route::put("/edit_schedule_time/{id}","update")->name("edit_schedule_time.update");
+        Route::delete("/delete_schedule_time/{id}","destroy")->name("delete_schedule_time.destroy");
+    });
 
     //mentor topic routes
-    Route::get("/mentor_topic", [MentorTopicController::class, 'index'])->name('mentor_topic.index');
-    Route::post("/mentor_topic_store", [MentorTopicController::class, 'store'])->name('mentor_topic.store');
+    Route::controller(MentorTopicController::class)->group(function(){
+        Route::get("/mentor_topic",  'index')->name('mentor_topic.index');
+        Route::post("/mentor_topic_store",  'store')->name('mentor_topic.store');
+    });
+   
 });
 
 

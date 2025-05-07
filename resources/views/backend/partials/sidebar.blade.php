@@ -90,7 +90,16 @@
                                 <span class="menu-bullet">
                                     <span class="bullet bullet-dot"></span>
                                 </span>
-                                <span class="menu-title">Dynamic Page</span>
+                                <span class="menu-title">Privacy Page</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('dynamic_page.index') }}"
+                                class="menu-link {{ request()->routeIs(['dynamic_page.index', 'dynamic_page.create', 'dynamic_page.update']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">About Page</span>
                             </a>
                         </div>
                         <div class="menu-item">

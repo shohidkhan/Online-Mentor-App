@@ -10,6 +10,7 @@ use Tymon\JWTAuth\Facades\JWTAuth;
 use App\Http\Controllers\Controller;
 use App\Models\MentorProfile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class UserController extends Controller
@@ -168,6 +169,40 @@ class UserController extends Controller
 
 
     }
+
+
+    /**
+     * Reset the authenticated user's password
+     
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
+     */
+
+     public function updatePassword(Request $request){
+        try{
+
+            $validator = Validator::make($request->all(), [
+                'old_password' => 'required',
+                'password' => 'required|min:8|confirmed',
+            ]);
+            if($validator->fails()){
+                return $this->error([], $validator->errors()->first(), 422);
+            }
+            $user_id = auth('api')->user()->id;
+            $user = User::findOrFail($user_id);
+            if (!Hash::check($request->old_password, $user->password)) {
+                return $this->error([], 'Old password is incorrect', 422);
+            }
+            $user->password = Hash::make($request->password);
+
+            $user->save();
+            return $this->success([], 'Password updated successfully', '200');
+
+        }catch(\Exception $e){
+
+            return $this->error([], $e->getMessage(), 500);
+        }
+     }
+
 
 
     /**

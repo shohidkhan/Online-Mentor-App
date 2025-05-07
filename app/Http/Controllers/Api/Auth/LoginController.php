@@ -70,15 +70,6 @@ class LoginController extends Controller
             'id'       => $user->id,
             'name'     => $user->name,
             'email'    => $user->email,
-            // 'number'    => $user->number,
-            // 'address'    => $user->address,
-            // 'lat'    => $user->lat,
-            // 'long'    => $user->long,
-            // 'gender'    => $user->gender,
-            // 'avatar'   => $user->avatar,
-            // 'provider'   => $user->provider,
-            // 'provider_id'   => $user->provider_id,
-            // 'agree_to_terms'   => $user->agree_to_terms,
             'token'    => $token,
         ];
 
