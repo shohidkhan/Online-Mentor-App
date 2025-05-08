@@ -199,7 +199,17 @@
                                 </span>
                             </a>
                         </div>
-                        
+                        <div class="menu-item">
+                            <a href="{{ route('admin.category.index') }}"
+                                class="menu-link  {{ request()->routeIs('admin.category.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">
+                                    Category
+                                </span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 

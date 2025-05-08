@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\Category\CategoryController;
 use App\Http\Controllers\Api\Curriculum\CurriculumController;
 use App\Http\Controllers\Api\GradeTeach\GradeTeachController;
 use App\Http\Controllers\Api\ManageStress\ManageStressController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Api\ConflictWithColleague\ConflictWithColleagueControll
 use App\Http\Controllers\Api\Mentee\HomeController;
 use App\Http\Controllers\Api\MentorshipSchedule\MentorshipScheduleController;
 use App\Http\Controllers\Api\MentorTopic\MentorTopicController;
+use App\Http\Controllers\Api\UserCategory\UserCategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -74,6 +76,10 @@ Route::middleware('auth:api')->group(function () {
         Route::get('/home/mentors','index')->name('home_mentors.index');
         Route::get('/home/mentors/details/{id}','mentoreDetails')->name('home_mentors_details.show');
     });
+
+
+
+    Route::post('/store_user_category', [UserCategoryController::class, 'store'])->name('user_category.store');
    
 });
 
@@ -105,6 +111,10 @@ Route::get('/grade_teach', [GradeTeachController::class, 'index'])->name('grade_
 //get api data
 
 Route::get("/faq", [FAQController::class, 'index'])->name('faq.index');
+
+//category api data
+
+Route::get('/categories',[CategoryController::class,'index'])->name('category.index');
 
 
 

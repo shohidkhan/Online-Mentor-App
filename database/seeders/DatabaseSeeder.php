@@ -24,5 +24,6 @@ class DatabaseSeeder extends Seeder
         $this->call(GradeTeachSeeder::class);
         $this->call(WorkLifeBalanceSeeder::class);
         $this->call(ConflictWithColleagueSeeder::class);
+        $this->call(CategorySeeder::class);
     }
 }

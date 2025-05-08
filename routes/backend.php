@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\Faq\FaqController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Backend\DashboardController;
@@ -89,5 +90,14 @@ Route::controller(FaqController::class)->prefix('faq/')->name('admin.faq.')->gro
     Route::get('/{id}/status', 'statusChange')->name('status');
 });
 
+Route::controller(CategoryController::class)->prefix('category/')->name('admin.category.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/store', 'store')->name('store');
+    Route::get('/{id}/edit', 'edit')->name('edit');
+    Route::put('/{id}/update', 'update')->name('update');
+    Route::delete('/{id}/destroy', 'destroy')->name('destroy');
+    Route::get('/{id}/status', 'statusChange')->name('status');
+});
 
 

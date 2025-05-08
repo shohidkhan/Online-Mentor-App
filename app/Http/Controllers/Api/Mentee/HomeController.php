@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Mentee;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\UserCategory;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
 
@@ -13,17 +14,20 @@ class HomeController extends Controller
 
     public function index (Request $request){
 
-        $query = User::query()->with(
-            'mentoreProfile',
-            'mentoreProfile.mentorshipSchedules',
-            'mentoreProfile.mentorshipSchedules.scheduleTimeSlots'
-        );
 
+        // dd($loggedUserCategory);
+        $query = User::query()
+            ->with('mentoreProfile', 'userCategories','mentoreProfile.mentorshipSchedules')
+            ->where('role', 'mentor')
+            ->whereHas("userCategories", function ($query) {
+                $loggedUserCategory = UserCategory::where("user_id", auth('api')->user()->id)
+                    ->pluck('category_id');
+                $query->whereIn("category_id", $loggedUserCategory);
+            })
+            ->wherehas("mentoreProfile.mentorshipSchedules");
         if ($request->has("search") && $request->search != null) {
             $query->where("name", "like", "%" . $request->search . "%");
         }
-        $query->wherehas("mentoreProfile.mentorshipSchedules");
-        
         $data=$query->get();
         
         if($data->isEmpty()){

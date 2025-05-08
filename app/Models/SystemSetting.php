@@ -15,4 +15,6 @@ class SystemSetting extends Model {
     protected $casts = [
         'id' => 'integer',
     ];
+
+   
 }

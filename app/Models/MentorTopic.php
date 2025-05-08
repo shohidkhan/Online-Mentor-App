@@ -12,6 +12,8 @@ class MentorTopic extends Model
         "mentor_profile_id","title","topic"
     ];
 
+    protected $hidden=['created_at','updated_at'];
+
     public function mentorProfile()
     {
         return $this->belongsTo(MentorProfile::class);

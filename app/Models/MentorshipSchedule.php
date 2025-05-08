@@ -9,6 +9,8 @@ class MentorshipSchedule extends Model
     //
     protected $fillable=['mentor_profile_id','schedule_date'];
 
+    protected $hidden=['created_at','updated_at'];
+
     // relationship with mentor profile
     public function mentorProfile(){
         return $this->belongsTo(MentorProfile::class,'mentor_profile_id');

@@ -12,4 +12,6 @@ class Faq extends Model
         'answer',
         'status',
     ];
+
+    protected $hidden=['created_at','updated_at'];
 }

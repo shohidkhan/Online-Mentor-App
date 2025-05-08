@@ -63,4 +63,9 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasOne(MentorProfile::class, 'user_id');
     }
 
+    public function userCategories()
+    {
+        return $this->hasMany(UserCategory::class);
+    }
+
 }

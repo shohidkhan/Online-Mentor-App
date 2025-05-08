@@ -11,4 +11,6 @@ class ManagingStress extends Model
         'title',
         'status',
     ];
+
+    protected $hidden=['created_at','updated_at'];
 }
