@@ -52,10 +52,7 @@ class DynamicPageController extends Controller {
                     return '<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                               <a href="' . route('dynamic_page.edit', ['id' => $data->id]) . '" type="button" class="btn btn-primary text-white" title="Edit">
                               <i class="bi bi-pencil"></i>
-                              </a>
-                              <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="btn btn-danger text-white" title="Delete">
-                              <i class="bi bi-trash"></i>
-                            </a>
+                         
                             </div>';
                 })
                 ->rawColumns(['page_content', 'status', 'action'])

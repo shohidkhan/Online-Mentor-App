@@ -16,4 +16,12 @@ class PageController extends Controller
                         ->firstOrFail();
         return view('frontend.layouts.pages.singleDynamicPage', compact('dynamicPage'));
     }
+
+    public function aboutUs(){
+        $aboutUs = DynamicPage::query()
+        ->where('status','active')
+        ->where('id',5)
+        ->firstOrFail();
+        return view('frontend.layouts.pages.about_us', compact('aboutUs'));
+    }
 }

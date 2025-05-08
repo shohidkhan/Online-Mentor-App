@@ -15,7 +15,7 @@ trait ApiResponse
         ], $code);
     }
 
-    public function error($data, $message = null, $code = 500)
+    public static function error($data, $message = null, $code = 500)
     {
         return response()->json([
             'status' => false,
