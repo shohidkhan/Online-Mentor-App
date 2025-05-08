@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\FAQ\FAQController;
+use App\Http\Controllers\Api\Review\ReviewController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\Auth\LoginController;
@@ -60,7 +61,7 @@ Route::middleware('auth:api')->group(function () {
     // mentorship schedule post routes
     Route::controller(MentorshipScheduleController::class)->group(function(){
         Route::post('/store_mentorship_schedule',  'store')->name('mentorship_schedule.store');
-        Route::get("/show_mentorship_schedule/{date}",  'show')->name('mentorship_schedule.show');
+        Route::get("/show_mentorship_schedule/{id}",  'show')->name('mentorship_schedule.show');
         Route::put("/edit_schedule_time/{id}","update")->name("edit_schedule_time.update");
         Route::delete("/delete_schedule_time/{id}","destroy")->name("delete_schedule_time.destroy");
     });
@@ -80,6 +81,14 @@ Route::middleware('auth:api')->group(function () {
 
 
     Route::post('/store_user_category', [UserCategoryController::class, 'store'])->name('user_category.store');
+
+
+    // review api
+
+    Route::controller(ReviewController::class)->middleware(['mentee'])->group(function(){
+        Route::post("/review_store","store")->name("review.store");
+        Route::get("/reviews",'index')->name('review.index');
+    });
    
 });
 

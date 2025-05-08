@@ -69,4 +69,8 @@ class MentorProfile extends Model
     {
         return $this->hasMany(MentorTopic::class);
     }
+
+    public function reviews(){
+        return $this->hasMany(Review::class,'mentor_id','id');
+    }
 }

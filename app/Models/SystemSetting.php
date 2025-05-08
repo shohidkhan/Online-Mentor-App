@@ -16,5 +16,6 @@ class SystemSetting extends Model {
         'id' => 'integer',
     ];
 
+    protected $hidden=['created_at','updated_at'];
    
 }
