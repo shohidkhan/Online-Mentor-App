@@ -29,7 +29,7 @@ class MentorProfile extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class,'id');
+        return $this->belongsTo(User::class,'user_id');
     }
 
     public function curriculum()
@@ -72,5 +72,9 @@ class MentorProfile extends Model
 
     public function reviews(){
         return $this->hasMany(Review::class,'mentor_id','id');
+    }
+
+    public function Bookings(){
+        return $this->hasMany(Booking::class,'mentor_id','id');
     }
 }

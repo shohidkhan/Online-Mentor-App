@@ -61,7 +61,7 @@ class HomeController extends Controller
 
     public function mentoreDetails($id){
         $mentor=User::select('id', 'name', 'email','bio','grade_teach','country')->where('status','active')->where('id',$id)
-                    ->with(['mentoreProfile:id,user_id,hourly_fee,language,experties','mentoreProfile.mentorshipSchedules','mentoreProfile.mentorshipSchedules.scheduleTimeSlots'])
+                    ->with(['mentoreProfile:id,user_id,hourly_fee,language,experties','mentoreProfile.mentorshipSchedules','mentoreProfile.mentorshipSchedules.scheduleTimeSlots','mentoreProfile.reviews.mentee'])
                     ->first();
 
         if(!$mentor){

@@ -73,4 +73,8 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(UserCategory::class);
     }
 
+    public function Bookings(){
+        return $this->hasMany(Booking::class,'user_id');
+    }
+
 }

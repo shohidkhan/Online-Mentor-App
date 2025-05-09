@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\FAQ\FAQController;
+use App\Http\Controllers\Api\Mentee\Booking\BookingController;
 use App\Http\Controllers\Api\Review\ReviewController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
@@ -72,23 +73,30 @@ Route::middleware('auth:api')->group(function () {
         Route::post("/mentor_topic_store",  'store')->name('mentor_topic.store');
     });
 
+    Route::middleware(['mentee'])->group(function(){
+        //mentee home api
+        Route::controller(HomeController::class)->group(function(){
+            Route::get('/home/mentors','index')->name('home_mentors.index');
+            Route::get('/home/mentors/details/{id}','mentoreDetails')->name('home_mentors_details.show');
+        });
 
-    Route::controller(HomeController::class)->middleware(['mentee'])->group(function(){
-        Route::get('/home/mentors','index')->name('home_mentors.index');
-        Route::get('/home/mentors/details/{id}','mentoreDetails')->name('home_mentors_details.show');
+        // review api
+        Route::controller(ReviewController::class)->group(function(){
+            Route::post("/review_store","store")->name("review.store");
+            Route::get("/reviews",'index')->name('review.index');
+        });
+
+        Route::controller(BookingController::class)->group(function(){
+            Route::post('/booking',action: 'store')->name('booking.store');
+        });
     });
 
 
-
+    //mentee and mentor can store category through this api
     Route::post('/store_user_category', [UserCategoryController::class, 'store'])->name('user_category.store');
 
 
-    // review api
-
-    Route::controller(ReviewController::class)->middleware(['mentee'])->group(function(){
-        Route::post("/review_store","store")->name("review.store");
-        Route::get("/reviews",'index')->name('review.index');
-    });
+    
    
 });
 

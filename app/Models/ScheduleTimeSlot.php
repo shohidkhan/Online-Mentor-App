@@ -13,7 +13,9 @@ class ScheduleTimeSlot extends Model
     // relationship with mentorship schedule
     public function mentorshipSchedule(){
         return $this->belongsTo(MentorshipSchedule::class,'mentorship_schedule_id');
+    }
 
-
+    public function booking(){
+        return $this->hasOne(Booking::class,'time_slot_id');
     }
 }
