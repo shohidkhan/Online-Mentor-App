@@ -21,4 +21,9 @@ class MentorshipSchedule extends Model
     public function scheduleTimeSlots(){
         return $this->hasMany(ScheduleTimeSlot::class,'mentorship_schedule_id');
     }
+
+
+    public function bookings(){
+        return $this->hasMany(Booking::class,'mentor_schedule_id');
+    }
 }

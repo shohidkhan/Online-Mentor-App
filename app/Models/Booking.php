@@ -19,4 +19,8 @@ class Booking extends Model
     public function timeSlot(){
         return $this->belongsTo(ScheduleTimeSlot::class,'time_slot_id');
     }
+
+    public function mentorSchedule(){
+        return $this->belongsTo(MentorshipSchedule::class,'mentor_schedule_id');
+    }
 }

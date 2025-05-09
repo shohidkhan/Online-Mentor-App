@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers\Api\Mentee\Booking;
 
-use App\Http\Controllers\Controller;
-use App\Models\Booking;
-use App\Models\MentorProfile;
-use App\Traits\ApiResponse;
+use App\Notifications\MeetingBookNotification;
 use Carbon\Carbon;
-use Illuminate\Console\Scheduling\Schedule;
+use App\Models\User;
+use App\Models\Booking;
+use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use App\Models\MentorProfile;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Console\Scheduling\Schedule;
 
 class BookingController extends Controller
 {
@@ -38,10 +40,38 @@ class BookingController extends Controller
             $formattedTime = Carbon::createFromFormat('H:i:s', $exist_time_slot->timeSlot->start_time)->format('g:i A');
             return $this->error([]," Already meeting booked with {$mentor->user->name} at {$formattedTime}",422);
         }
-        
+
         $data = $request->all();
-        $data['user_id'] = auth('api')->id();
+        $data['user_id'] = auth('api')->user()->id;
         $booking = Booking::create($data);
-        return $this->success($booking,"You Booked a meeting successfully with {$mentor->user->name}",200);
+
+        $user=User::findOrFail($data['user_id']);
+        $bookedMeeting= Booking::with('mentee','mentor','mentor.user','timeSlot','mentorSchedule')->where('id', $booking->id)->first();
+
+        // return $bookedMeeting;
+        $user->notify(new MeetingBookNotification(
+           $bookedMeeting->mentor->user->name,
+           $bookedMeeting->timeSlot->start_time,
+           $bookedMeeting->timeSlot->end_time,
+           $bookedMeeting->mentorSchedule->schedule_date,
+           $bookedMeeting->fee,
+           "You have booked a meeting",
+           ['mail'],
+           $user->name
+        ));
+
+
+        $bookedMeeting->mentor->user->notify(new MeetingBookNotification(
+           $bookedMeeting->mentor->user->name,
+           $bookedMeeting->timeSlot->start_time,
+           $bookedMeeting->timeSlot->end_time,
+           $bookedMeeting->mentorSchedule->schedule_date,
+           $bookedMeeting->fee,
+           "has booked a meeting",
+           ['database'],
+           $user->name
+        ));
+
+        return $this->success($booking,"We have emailed you the meeting details",200);
     }
 }
