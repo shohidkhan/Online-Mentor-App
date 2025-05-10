@@ -25,6 +25,7 @@ return new class extends Migration
             $table->string('university_name')->nullable();
             $table->string('password');
             $table->string('avatar')->nullable();
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->rememberToken();
             $table->timestamps();
         });

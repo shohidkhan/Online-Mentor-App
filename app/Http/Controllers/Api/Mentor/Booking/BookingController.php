@@ -52,7 +52,7 @@ class BookingController extends Controller
                 "status"=>"scheduled",
                 "meet_link"=>$request->meet_link,
             ]);
-            $mentor=User::with('mentoreProfile')->findOrFail(auth('api')->user()->id);
+            $mentor=User::with('mantoreProfile')->findOrFail(auth('api')->user()->id);
             $bookingRequest->mentee->notify(new BookingAcceptNotfication(
                 $mentor->name,
                 $bookingRequest->timeSlot->start_time,
