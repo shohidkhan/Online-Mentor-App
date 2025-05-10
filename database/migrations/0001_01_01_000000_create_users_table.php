@@ -23,6 +23,7 @@ return new class extends Migration
             $table->enum('gender',['male','female','other'])->nullable();
             $table->enum('role', ['admin', 'user', 'mentee', 'mentor'])->default('user');
             $table->string('university_name')->nullable();
+            $table->enum('status',['active','inactive'])->default('active');
             $table->string('password');
             $table->string('avatar')->nullable();
             $table->rememberToken();
