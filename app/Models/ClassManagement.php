@@ -11,4 +11,5 @@ class ClassManagement extends Model
 
     //define the table name
     protected $table = 'class_managements';
+    protected $hidden=['created_at','updated_at'];
 }

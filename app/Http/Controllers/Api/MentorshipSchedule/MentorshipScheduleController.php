@@ -64,10 +64,10 @@ class MentorshipScheduleController extends Controller
     }
 
 
-    public function show($date){
-        $date=Carbon::parse($date)->format('Y-m-d');
+    public function show($id){
+        
         // return $date;
-        $data=MentorshipSchedule::with("scheduleTimeSlots")->where('schedule_date', $date)->get();
+        $data=MentorshipSchedule::with("scheduleTimeSlots")->where('id', $id)->get();
 
         if($data->isEmpty()){
             return $this->error([],'Data not found', 404);

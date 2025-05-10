@@ -89,7 +89,7 @@ class UserController extends Controller
                 'gender'=> $request->gender,
                 'country'=> $request->country,
                 'bio'=> $request->bio,
-                'grade_tech'=> $request->grade_tech,
+                'grade_teach'=> $request->grade_tech,
                 'university_name'=> $request->university_name,
                 'username'=> $request->username,
             ];

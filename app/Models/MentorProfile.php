@@ -24,9 +24,12 @@ class MentorProfile extends Model
         'language'
     ];
 
+
+    protected $hidden=['created_at','updated_at'];
+
     public function user()
     {
-        return $this->belongsTo(User::class,'id');
+        return $this->belongsTo(User::class,'user_id');
     }
 
     public function curriculum()
@@ -65,5 +68,13 @@ class MentorProfile extends Model
     public function mentorTopics()
     {
         return $this->hasMany(MentorTopic::class);
+    }
+
+    public function reviews(){
+        return $this->hasMany(Review::class,'mentor_id','id');
+    }
+
+    public function Bookings(){
+        return $this->hasMany(Booking::class,'mentor_id','id');
     }
 }

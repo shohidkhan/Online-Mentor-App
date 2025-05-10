@@ -45,6 +45,9 @@ class User extends Authenticatable implements JWTSubject
     protected $hidden = [
         'password',
         'remember_token',
+        'created_at',
+        'updated_at',
+        'email_verified_at'
     ];
 
     /**
@@ -59,8 +62,19 @@ class User extends Authenticatable implements JWTSubject
         'id' => 'integer',
     ];
 
+  
+
     public function mentoreProfile(){
         return $this->hasOne(MentorProfile::class, 'user_id');
+    }
+
+    public function userCategories()
+    {
+        return $this->hasMany(UserCategory::class);
+    }
+
+    public function Bookings(){
+        return $this->hasMany(Booking::class,'user_id');
     }
 
 }
