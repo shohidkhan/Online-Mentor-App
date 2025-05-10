@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Api\Review;
+namespace App\Http\Controllers\Api\Mentee\Review;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Review;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
@@ -34,6 +35,11 @@ class ReviewController extends Controller
             return $this->error([],$validator->errors(),422);
         }
 
+
+        $existedBookedCompleted=Booking::where("user_id",auth('api')->user()->id)->where("mentor_id",$request->mentor_id)->where("status","completed")->first();
+        if(!$existedBookedCompleted){
+            return $this->error([],"You have not make any meeting with this mentor. Please Make a meeting with this mentor and give your rivew",422);
+        }
         $review= Review::create([
             "user_id"=>auth('api')->user()->id,
             "mentor_id"=>$request->mentor_id,

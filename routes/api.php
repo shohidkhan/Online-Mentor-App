@@ -1,8 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\FAQ\FAQController;
-use App\Http\Controllers\Api\Mentee\Booking\BookingController;
-use App\Http\Controllers\Api\Review\ReviewController;
+use App\Http\Controllers\Api\Mentee\Booking\BookingController ;
+use App\Http\Controllers\Api\Mentor\Booking\BookingController as MentorBookingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\Auth\LoginController;
@@ -16,6 +16,8 @@ use App\Http\Controllers\Api\WorkLifeBalance\WorkLifeBalanceController;
 use App\Http\Controllers\Api\ParentCommunication\ParentCommunicationController;
 use App\Http\Controllers\Api\ConflictWithColleague\ConflictWithColleagueController;
 use App\Http\Controllers\Api\Mentee\HomeController;
+use App\Http\Controllers\Api\Mentee\Review\ReviewController;
+use App\Http\Controllers\Api\Mentor\HomeController as MentorHomeController;
 use App\Http\Controllers\Api\MentorshipSchedule\MentorshipScheduleController;
 use App\Http\Controllers\Api\MentorTopic\MentorTopicController;
 use App\Http\Controllers\Api\UserCategory\UserCategoryController;
@@ -55,7 +57,6 @@ Route::middleware('auth:api')->group(function () {
         Route::get('/user/data','userData')->name('user.data');
         Route::post('/user/logout', 'logout')->name('user.logout');
         Route::post('password/reset', 'resetPassword')->name('user.password.reset');
-
         Route::put("/user/update_password", 'updatePassword')->name('user_update.password');
     });
 
@@ -86,8 +87,23 @@ Route::middleware('auth:api')->group(function () {
             Route::get("/reviews",'index')->name('review.index');
         });
 
-        Route::controller(BookingController::class)->group(function(){
-            Route::post('/booking',action: 'store')->name('booking.store');
+        Route::controller( BookingController::class)->group(function(){
+            Route::post('/booking', 'store')->name('booking.store');
+            Route::get("/mentee_booking_lists","menteeBookingLists")->name("mentee_booking_lists");
+            Route::get("/mentee_booking_details/{id}","menteBookingDetails")->name("mentee_booking_details");
+        });
+    });
+
+
+    Route::middleware(['mentor'])->group(function(){
+        Route::controller(MentorHomeController::class)->group(function(){
+            Route::get("/home_available_meetings","index")->name('home_available_meetings.index');
+            Route::get("/meeting_details/{id}","meetingDetails")->name("meeting_details");
+        });
+
+        Route::controller(MentorBookingController::class)->group(function(){
+            Route::get("/mentor_booking_lists","mentorBookingLists")->name("mentor_booking_lists");
+            Route::put("/accept_booking_request/{id}","acceptBookingRequest")->name("accept_booking_request");
         });
     });
 

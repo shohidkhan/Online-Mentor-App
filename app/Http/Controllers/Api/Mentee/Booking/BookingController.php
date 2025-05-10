@@ -74,4 +74,27 @@ class BookingController extends Controller
 
         return $this->success($booking,"We have emailed you the meeting details",200);
     }
+
+
+    //mentee booking lists
+
+    Public function menteeBookingLists(Request $request){
+
+        if($request->has("status")){
+            $menteeBookinLists=Booking::where("user_id",auth('api')->user()->id)->where("status",$request->status)->get();
+            if(empty($menteeBookinLists)){
+                return $this->error([],"No Meetings Found",422);
+            }
+            return $this->success($menteeBookinLists,"",200);
+        }
+    }
+
+    public function menteBookingDetails($id){
+        $bookingDeatils=Booking::select(['fee','id',"mentor_id","time_slot_id","mentor_schedule_id","meet_link"])->with("mentor:id,user_id,hourly_fee","mentor.user:id,university_name,grade_teach,name","timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where("id",$id)->where("user_id",auth("api")->user()->id)->get();
+
+        if(empty($bookingDeatils)){
+            return $this->error([],"Booking Details Not Found",422);
+        }
+        return $this->success($bookingDeatils,"Booking Details",200);
+    }
 }

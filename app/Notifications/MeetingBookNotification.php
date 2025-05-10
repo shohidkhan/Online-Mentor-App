@@ -80,20 +80,22 @@ class MeetingBookNotification extends Notification implements ShouldQueue
      *
      * @return array<string, mixed>
      */
-    public function toArray(object $notifiable): array
+    public function toArray(object $notifiable)
     {
         // If the channel is 'database', return data to store in the database.
        
-            return [
-                'mentee_name' => $this->mentee,
-                'mentor_name' => $notifiable->name,
-                'meeting_start' => $this->meetingStart,
-                'meeting_end' => $this->meetingEnd,
-                'meeting_date' => $this->meetingDate,
-                'message' => $this->message,
-                'fee' => $this->fee,
-            ];
-      
-
+            if($this->channel==['database']){
+                return [
+                    'mentee_name' => $this->mentee,
+                    'mentor_name' => $notifiable->name,
+                    'meeting_start' => $this->meetingStart,
+                    'meeting_end' => $this->meetingEnd,
+                    'meeting_date' => $this->meetingDate,
+                    'message' => $this->message,
+                    'fee' => $this->fee,
+                ];
+            }else{
+                return [];
+            }
     }
 }
