@@ -6,11 +6,11 @@
     <!--begin::Brand-->
     <div class="aside-logo flex-column-auto px-10 pt-9 pb-5" id="kt_aside_logo">
         <!--begin::Logo-->
-        <a href="{{ route('admin.dashboard') }}">
+        <a href="{{ route('admin.dashboard') }}" style="display: block; width: 200px; height: auto;">
             <img alt="Logo" src="{{ asset($systemSetting->logo ?? 'backend/media/logos/logo-default.svg') }}"
-                class="max-h-50px logo-default theme-light-show" />
+                class="max-h-50px logo-default theme-light-show" style="width: 100%; height: auto;"  />
             <img alt="Logo" src="{{ asset($systemSetting->logo ?? 'backend/media/logos/logo-default.svg') }}"
-                class="max-h-50px logo-minimize" />
+                class="max-h-50px logo-minimize" style="width: 100%; height: auto;"  />
         </a>
         <!--end::Logo-->
     </div>
@@ -51,76 +51,6 @@
                                 
                        
                         </div>
-                    </div>
-                </div>
-
-                
-
-                <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['profile.setting', 'system.index', 'mail.setting', 'social.index', 'dynamic_page.*']) ? 'active show' : '' }} menu-accordion">
-                    <span class="menu-link">
-                        <span class="menu-icon">
-                            <i class="fa-solid fa-gear fs-2"></i>
-                        </span>
-                        <span class="menu-title">Setting</span>
-                        <span class="menu-arrow"></span>
-                    </span>
-                    <div class="menu-sub menu-sub-accordion">
-                        <div class="menu-item">
-                            <a href="{{ route('profile.setting') }}"
-                                class="menu-link {{ request()->routeIs('profile.setting') ? 'active' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Profile Setting</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a href="{{ route('system.index') }}"
-                                class="menu-link {{ request()->routeIs('system.index') ? 'active' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">System Setting</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a href="{{ route('dynamic_page.index') }}"
-                                class="menu-link {{ request()->routeIs(['dynamic_page.index', 'dynamic_page.create', 'dynamic_page.update']) ? 'active show' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Privacy Page</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a href="{{ route('dynamic_page.index') }}"
-                                class="menu-link {{ request()->routeIs(['dynamic_page.index', 'dynamic_page.create', 'dynamic_page.update']) ? 'active show' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">About Page</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a href="{{ route('mail.setting') }}"
-                                class="menu-link {{ request()->routeIs('mail.setting') ? 'active' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Mail Setting</span>
-                            </a>
-                        </div>
-                        <div class="menu-item">
-                            <a href="{{ route('social.index') }}"
-                                class="menu-link {{ request()->routeIs('social.index') ? 'active' : '' }}">
-                                <span class="menu-bullet">
-                                    <span class="bullet bullet-dot"></span>
-                                </span>
-                                <span class="menu-title">Social Media</span>
-                            </a>
-                        </div>
-                        
                     </div>
                 </div>
 
@@ -234,6 +164,64 @@
                                 </span>
                             </a>
                         </div>
+                    </div>
+                </div>
+                <div data-kt-menu-trigger="click"
+                    class="menu-item {{ request()->routeIs(['profile.setting', 'system.index', 'mail.setting', 'social.index', 'dynamic_page.*']) ? 'active show' : '' }} menu-accordion">
+                    <span class="menu-link">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-gear fs-2"></i>
+                        </span>
+                        <span class="menu-title">Setting</span>
+                        <span class="menu-arrow"></span>
+                    </span>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('profile.setting') }}"
+                                class="menu-link {{ request()->routeIs('profile.setting') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Profile Setting</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('system.index') }}"
+                                class="menu-link {{ request()->routeIs('system.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">System Setting</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('dynamic_page.index') }}"
+                                class="menu-link {{ request()->routeIs(['dynamic_page.index', 'dynamic_page.create', 'dynamic_page.update']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Dynamic Page</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('mail.setting') }}"
+                                class="menu-link {{ request()->routeIs('mail.setting') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Mail Setting</span>
+                            </a>
+                        </div>
+                        <div class="menu-item">
+                            <a href="{{ route('social.index') }}"
+                                class="menu-link {{ request()->routeIs('social.index') ? 'active' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Social Media</span>
+                            </a>
+                        </div>
+                        
                     </div>
                 </div>
             </div>

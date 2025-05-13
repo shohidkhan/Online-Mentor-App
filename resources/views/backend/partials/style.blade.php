@@ -29,6 +29,28 @@
     .dropify-wrapper .dropify-render {
         display: unset !important;
     }
+
+    div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm {
+        background-color: #FFB400 !important;
+    }
+    .swal2-icon.swal2-info {
+        border-color: #FFB400 !important;
+        color: #FFB400 !important;
+    }
+    .btn.btn-primary {
+        color: var(--bs-warning-inverse);
+        border-color: var(--bs-warning);
+        background-color: #FFB400 !important;
+    }
+    .btn-check:checked + .btn.btn-primary, .btn-check:active + .btn.btn-primary, .btn.btn-primary:focus:not(.btn-active), .btn.btn-primary:hover:not(.btn-active), .btn.btn-primary:active:not(.btn-active), .btn.btn-primary.active, .btn.btn-primary.show, .show > .btn.btn-primary {
+        color: var(--bs-primary-inverse);
+        border-color: var(--bs-primary-active);
+        background-color:#FFB400 !important;
+    }
+    .swal2-icon.swal2-warning {
+        border-color: #FFB400 !important;
+        color:#FFB400 !important;
+    }
 </style>
 {{-- dropify and ck-editor end --}}
 

@@ -1,19 +1,18 @@
 <?php
-
 namespace App\Http\Controllers\Api\Auth;
 
-use Carbon\Carbon;
-use App\Models\User;
-use App\Models\EmailOtp;
-use App\Traits\ApiResponse;
-use Illuminate\Http\Request;
-use App\Mail\ForgotPasswordOtp;
-use Tymon\JWTAuth\Facades\JWTAuth;
 use App\Http\Controllers\Controller;
+use App\Mail\ForgotPasswordOtp;
+use App\Models\EmailOtp;
+use App\Models\User;
+use App\Traits\ApiResponse;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class LoginController extends Controller
 {
@@ -26,7 +25,8 @@ class LoginController extends Controller
      * @return void
      */
 
-     private function sendOtp($user) {
+    private function sendOtp($user)
+    {
         $code = rand(1000, 9999);
 
         // Store verification code in the database
@@ -34,7 +34,7 @@ class LoginController extends Controller
             ['user_id' => $user->id],
             [
                 'verification_code' => $code,
-                'expires_at' => Carbon::now()->addMinutes(1)
+                'expires_at'        => Carbon::now()->addMinutes(1),
             ]
         );
 
@@ -48,10 +48,11 @@ class LoginController extends Controller
      * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
      */
 
-    public function login(Request $request) {
+    public function login(Request $request)
+    {
         $validator = Validator::make($request->all(), [
-            'email' => 'required|email',
-            'password' => 'required'
+            'email'    => 'required|email',
+            'password' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -65,12 +66,24 @@ class LoginController extends Controller
         }
 
         $user = auth('api')->user();
-// return $user;
+
+        if ($user->role == 'mentor') {
+            if ($user->mentoreProfile != null) {
+                $flags = true;
+            } else {
+                $flags = false;
+            }
+
+        } else {
+            $flags = true;
+        }
+
         $responseData = [
-            'id'       => $user->id,
-            'name'     => $user->name,
-            'email'    => $user->email,
-            'token'    => $token,
+            'id'    => $user->id,
+            'name'  => $user->name,
+            'email' => $user->email,
+            'flags' => $flags,
+            'token' => $token,
         ];
 
         return $this->success($responseData, 'User authenticated successfully', 200);
@@ -83,7 +96,8 @@ class LoginController extends Controller
      * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
      */
 
-    public function emailVarify(Request $request) {
+    public function emailVarify(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
@@ -96,11 +110,10 @@ class LoginController extends Controller
         try {
             // Retrieve the user by email
             $user = User::where('email', $request->input('email'))->first();
-            
 
             $this->sendOtp($user);
 
-            return $this->success($user, 'OTP has been sent successfully.',200);
+            return $this->success($user, 'OTP has been sent successfully.', 200);
         } catch (\Exception $e) {
             return $this->error([], $e->getMessage(), 500);
         }
@@ -113,7 +126,8 @@ class LoginController extends Controller
      * @return \Illuminate\Http\JsonResponse
      */
 
-     public function otpResend(Request $request) {
+    public function otpResend(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
@@ -129,24 +143,25 @@ class LoginController extends Controller
 
             $this->sendOtp($user);
 
-            return $this->success($user, 'OTP has been sent successfully.',200);
+            return $this->success($user, 'OTP has been sent successfully.', 200);
         } catch (\Exception $e) {
             return $this->error([], $e->getMessage(), 500);
         }
-     }
+    }
 
-     /**
+    /**
      * Verify the OTP sent to the user.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function otpVarify(Request $request) {
+    public function otpVarify(Request $request)
+    {
 
         // Validate the request
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
-            'otp' => 'required|numeric|digits:4',
+            'otp'   => 'required|numeric|digits:4',
         ]);
 
         if ($validator->fails()) {
@@ -158,10 +173,9 @@ class LoginController extends Controller
             $user = User::where('email', $request->input('email'))->first();
 
             $verification = EmailOtp::where('user_id', $user->id)
-            ->where('verification_code', $request->input('otp'))
-            ->where('expires_at', '>', Carbon::now())
-            ->first();
-
+                ->where('verification_code', $request->input('otp'))
+                ->where('expires_at', '>', Carbon::now())
+                ->first();
 
             if ($verification) {
 
@@ -171,13 +185,12 @@ class LoginController extends Controller
                 $verification->delete();
                 $token = JWTAuth::fromUser($user);
 
-
                 $responseData = [
-                    'id'       => $user->id,
-                    'name'     => $user->name,
-                    'email'    => $user->email,
-                    'role'     => $user->role,
-                    'token'    => $token,
+                    'id'    => $user->id,
+                    'name'  => $user->name,
+                    'email' => $user->email,
+                    'role'  => $user->role,
+                    'token' => $token,
                 ];
 
                 return $this->success($responseData, 'OTP verified successfully', 200);
@@ -197,9 +210,10 @@ class LoginController extends Controller
      * @return \Illuminate\Http\JsonResponse
      */
 
-     public function resetPassword(Request $request) {
+    public function resetPassword(Request $request)
+    {
         $validator = Validator::make($request->all(), [
-            'email' => 'required|email|exists:users,email',
+            'email'    => 'required|email|exists:users,email',
             'password' => [
                 'required',
                 Password::min(8)
@@ -222,10 +236,10 @@ class LoginController extends Controller
             $user->password = Hash::make($request->input('password'));
             $user->save();
 
-            return $this->success($user, 'Password Reset successfully.',200);
+            return $this->success($user, 'Password Reset successfully.', 200);
         } catch (\Exception $e) {
             return $this->error([], $e->getMessage(), 500);
         }
 
-     }
+    }
 }

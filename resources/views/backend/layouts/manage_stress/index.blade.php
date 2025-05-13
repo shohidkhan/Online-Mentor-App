@@ -96,7 +96,7 @@
                         loadingIndicator: false
                     },
                     pagingType: "full_numbers",
-                    dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>>tipr",
+                    dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>",
                     ajax: {
                         url: "{{ route('admin.manage_stress.index') }}",
                         type: "get",
