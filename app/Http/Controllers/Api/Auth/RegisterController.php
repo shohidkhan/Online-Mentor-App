@@ -132,12 +132,24 @@ class RegisterController extends Controller
                 $verification->delete();
                 $token = JWTAuth::fromUser($user);
 
+                 if ($user->role == 'mentor') {
+                    if ($user->mentoreProfile != null) {
+                        $flags = true;
+                    } else {
+                        $flags = false;
+                    }
+
+                } else {
+                    $flags = true;
+                }
+
 
                 $responseData = [
                     'id'       => $user->id,
                     'name'     => $user->name,
                     'email'    => $user->email,
                     'role'     => $user->role,
+                    'flags'    => $flags,
                     'token'    => $token,
                 ];
 
