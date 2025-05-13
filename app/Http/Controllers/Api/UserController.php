@@ -42,6 +42,7 @@ class UserController extends Controller
 
     public function userUpdate(Request $request)
     {
+        // dd($request->all());
         $id = auth('api')->user()->id;
         $user=User::findOrFail($id);
         $validator = Validator::make($request->all(), [
