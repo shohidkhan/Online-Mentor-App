@@ -7,22 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MentorProfile extends Model
 {
     //
-    protected $fillable = [
-        'user_id',
-        'hourly_fee',
-        'verification_status',
-        'curriculum_id',
-        'class_management_id',
-        'parent_communication_id',
-        'work_life_balance_id',
-        'managing_stress_id',
-        'conflict_with_colleagues_id',
-        'other',
-        'experties',
-        'area_mentorship',
-        'years_of_experience',
-        'language'
-    ];
+    protected $guarded = [];
 
 
     protected $hidden=['created_at','updated_at'];

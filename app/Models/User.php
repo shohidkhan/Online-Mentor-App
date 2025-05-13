@@ -77,4 +77,8 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(Booking::class,'user_id');
     }
 
+    public function menteeProfile(){
+        return $this->hasOne(MenteeProfile::class,'user_id');
+    }
+
 }

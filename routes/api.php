@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\FAQ\FAQController;
 use App\Http\Controllers\Api\Mentee\Booking\BookingController ;
 use App\Http\Controllers\Api\Mentor\Booking\BookingController as MentorBookingController;
+use App\Http\Controllers\Api\Mentor\MentorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\Auth\LoginController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Api\WorkLifeBalance\WorkLifeBalanceController;
 use App\Http\Controllers\Api\ParentCommunication\ParentCommunicationController;
 use App\Http\Controllers\Api\ConflictWithColleague\ConflictWithColleagueController;
 use App\Http\Controllers\Api\Mentee\HomeController;
+use App\Http\Controllers\Api\Mentee\MenteeController;
 use App\Http\Controllers\Api\Mentee\Review\ReviewController;
 use App\Http\Controllers\Api\Mentor\HomeController as MentorHomeController;
 use App\Http\Controllers\Api\MentorshipSchedule\MentorshipScheduleController;
@@ -92,6 +94,10 @@ Route::middleware('auth:api')->group(function () {
             Route::get("/mentee_booking_lists","menteeBookingLists")->name("mentee_booking_lists");
             Route::get("/mentee_booking_details/{id}","menteBookingDetails")->name("mentee_booking_details");
         });
+
+        Route::controller(MenteeController::class)->group(function(){
+            Route::post("/create/mentee/profile","store");
+        });
     });
 
 
@@ -104,6 +110,10 @@ Route::middleware('auth:api')->group(function () {
         Route::controller(MentorBookingController::class)->group(function(){
             Route::get("/mentor_booking_lists","mentorBookingLists")->name("mentor_booking_lists");
             Route::put("/accept_booking_request/{id}","acceptBookingRequest")->name("accept_booking_request");
+        });
+
+        Route::controller(MentorController::class)->group(function(){
+            Route::post("/create/mentor/profile","store");
         });
     });
 
