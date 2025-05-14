@@ -68,46 +68,18 @@ class MentorController extends Controller
         ];
         $mentorProfile=MentorProfile::updateOrCreate(
             ['user_id'=>$user_id ], $userData);
+        $user->load('mentoreProfile');
 
-
-        return $this->success($mentorProfile,'Mentor Profile Created.',200);								
+        return $this->success($user,'Mentor Profile Created.',200);								
     }
 
-    public function update(Request $request){
-        $validator=Validator::make($request->all(),[
-            'name'=>'nullable|string',
-            'bio'=>'nullable|string',
-            'gender'=>'string|nullable|in:male,female,other',
-            'email'=>"nullable|string|email",
-            'country'=>'nullable|string'
-        ]);
-        if($validator->fails()){
-            return $this->error([],$validator->errors(),422);
-        }
-
-        $user_id=auth('api')->user()->id;
-        $user=User::with('mentoreProfile')->findOrFail($user_id);
-        // return $user;
-        $user->update([
-            'name'=> $request->name ?? $user->name,
-            'email'=> $request->email??$user->email,
-        ]);
-        $user->mentoreProfile()->update([
-            'user_id'=> $user_id,
-            'gender'=> $request->gender ?? $user->mentoreProfile->gender,
-            'bio'=>$request->bio ?? $user->mentoreProfile->gender,
-            'country'=>$request->country ?? $user->mentoreProfile->country,
-        ]);
-
-        return $this->success($user,'Mentee Personal Information Updated.',200);
-    }
-
+   
     public function professionalUpdate(Request $request){
         $validator=Validator::make($request->all(),[
             'university_name'=>'nullable|string',
             'language'=>'nullable|string',
             'area_mentorship'=>'nullable|string',
-            'grade_teach'=>'nullable|string',
+            'grade_teach_id'=>'nullable|integer',
             'expertise'=>'nullable|string',
         ]);
 
@@ -116,16 +88,17 @@ class MentorController extends Controller
         }
 
         $user_id=auth('api')->user()->id;
-        $user=User::with('mentoreProfile')->findOrFail($user_id);
+        $user=User::with('mentoreProfile','mentoreProfile.gradeTeach')->findOrFail($user_id);
 
         $user->mentoreProfile()->update([
             'user_id'=> $user_id,
             'university_name'=>$request->university_name ?? $user->university_name,
             'language'=>$request->language ?? $user->mentoreProfile->language,
             'area_mentorship'=>$request->area_mentorship ?? $user->mentoreProfile->area_mentorship,
-            'grade_teach'=>$request->grade_teach ?? $user->mentoreProfile->grade_teach,
+            'grade_teach_id'=>$request->grade_teach_id ?? $user->mentoreProfile->grade_teach_id,
             'expertise'=>$request->expertise ?? $user->mentoreProfile->expertise
         ]);
+        
 
         return $this->success($user,'Mentor Professional information updated',200);
 

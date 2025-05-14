@@ -36,7 +36,10 @@ class MenteeController extends Controller
         
         $user_id=auth('api')->user()->id;
         $user=User::findOrFail($user_id);
-        dd($user);
+        $user->update([
+            'country'=> $request->country,
+        ]);
+        // dd($user);
         $userData=[
             'grade_teach_id'=>$request->grade_teach_id,
             'username'=>$request->username,
@@ -44,48 +47,22 @@ class MenteeController extends Controller
         // dd($user);
         $menteeProfile=MenteeProfile::updateOrCreate([
             'user_id'=> $user_id
-        ],$userData
-    );
+        ],$userData);
 
-        return $this->success($menteeProfile,"Mentee's Profile Created Succesfully",200);
+        $user->load('menteeProfile');
+
+        return $this->success($user,"Mentee's Profile Created Succesfully",200);
 
     }
 
 
-    public function update(Request $request){
-        $validator=Validator::make($request->all(),[
-            'name'=>'nullable|string',
-            'bio'=>'nullable|string',
-            'gender'=>'string|nullable|in:male,female,other',
-            'email'=>"nullable|string|email",
-            'country'=>'nullable|string'
-        ]);
-        if($validator->fails()){
-            return $this->error([],$validator->errors(),422);
-        }
-
-        $user_id=auth('api')->user()->id;
-        $user=User::with('menteeProfile')->findOrFail($user_id);
-        // return $user;
-        $user->update([
-            'name'=> $request->name ?? $user->name,
-            'email'=> $request->email??$user->email,
-        ]);
-        $user->menteeProfile()->update([
-            'user_id'=> $user_id,
-            'gender'=> $request->gender ?? $user->menteeProfile->gender,
-            'bio'=>$request->bio ?? $user->menteeProfile->gender,
-            'country'=>$request->country ?? $user->menteeProfile->country,
-        ]);
-
-        return $this->success($user,'Mentee Personal Information Updated.',200);
-    }
+   
 
 
     public function professionalUpdate(Request $request){
         $validator=Validator::make($request->all(),[
             'university_name'=>'nullable|string',
-            'grade_teach'=>'nullable|string',
+            'grade_teach_id'=>'nullable|exists:grade_teaches,id',
         ]);
         if($validator->fails()){
             return $this->error([],$validator->errors(),422);
@@ -97,7 +74,7 @@ class MenteeController extends Controller
         $user->menteeProfile()->update([
             'user_id'=> $user_id,
             'university_name'=>$request->university_name ?? $user->menteeProfile->university_name,
-            'grade_teach'=> $request->grade_teach ?? $user->menteeProfile->grade_teach ,
+            'grade_teach_id'=> $request->grade_teach_id ?? $user->menteeProfile->grade_teach_id ,
         ]);
 
         return $this->success($user,'Mentee Professional Information Updated.',200);

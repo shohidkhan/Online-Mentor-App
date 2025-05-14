@@ -90,7 +90,7 @@ class BookingController extends Controller
     }
 
     public function menteBookingDetails($id){
-        $bookingDeatils=Booking::select(['fee','id',"mentor_id","time_slot_id","mentor_schedule_id","meet_link"])->with("mentor:id,user_id,hourly_fee","mentor.user:id,university_name,grade_teach,name","timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where("id",$id)->where("user_id",auth("api")->user()->id)->get();
+        $bookingDeatils=Booking::select(['fee','id',"mentor_id","time_slot_id","mentor_schedule_id","meet_link"])->with("mentor:id,user_id,hourly_fee,university_name,grade_teach_id",'mentor.gradeTeach',"mentor.user:id,name","timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where("id",$id)->where("user_id",auth("api")->user()->id)->get();
 
         if(empty($bookingDeatils)){
             return $this->error([],"Booking Details Not Found",422);

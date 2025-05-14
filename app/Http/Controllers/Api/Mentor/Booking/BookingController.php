@@ -17,7 +17,7 @@ class BookingController extends Controller
         if($request->has("status")){
              $mentor=User::with('mentoreProfile')->findOrFail(auth('api')->user()->id);
               
-            $meetingBookinLists=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee","status"])->with('mentee:id,name,avatar,university_name,grade_teach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where("mentor_id",$mentor->mentoreProfile->id)->where("status",$request->status)->get();
+            $meetingBookinLists=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee","status"])->with('mentee:id,name,avatar','mentee.menteeProfile:id,user_id,university_name,grade_teach_id','mentee.menteeProfile.gradeTeach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where("mentor_id",$mentor->mentoreProfile->id)->where("status",$request->status)->get();
             // return $meetingBookinLists;
             if(empty($meetingBookinLists)){
                 return $this->error([],"No Meetings Found",422);

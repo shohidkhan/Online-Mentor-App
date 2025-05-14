@@ -18,7 +18,7 @@ class HomeController extends Controller
         // dd($loggedUserCategory);
         $query = User::query()
             ->select('id','name','role','avatar','status')
-            ->with('mentoreProfile:id,user_id,experties',)
+            ->with('mentoreProfile:id,user_id,expertise',)
             ->where('role', 'mentor')
             ->where('status','active')
             ->whereHas("userCategories", function ($query) {
@@ -60,8 +60,8 @@ class HomeController extends Controller
     }
 
     public function mentoreDetails($id){
-        $mentor=User::select('id', 'name', 'email','bio','grade_teach','country')->where('status','active')->where('id',$id)
-                    ->with(['mentoreProfile:id,user_id,hourly_fee,language,experties','mentoreProfile.mentorshipSchedules:id,mentor_profile_id','mentoreProfile.mentorshipSchedules.scheduleTimeSlots','mentoreProfile.reviews.mentee'])
+        $mentor=User::select('id', 'name', 'email','bio','country')->where('status','active')->where('id',$id)
+                    ->with(['mentoreProfile:id,user_id,hourly_fee,language,expertise,grade_teach_id','mentoreProfile.gradeTeach','mentoreProfile.mentorshipSchedules:id,mentor_profile_id','mentoreProfile.mentorshipSchedules.scheduleTimeSlots','mentoreProfile.reviews.mentee'])
                     ->first();
 
         if(!$mentor){

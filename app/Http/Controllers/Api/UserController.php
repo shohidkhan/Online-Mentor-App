@@ -48,9 +48,9 @@ class UserController extends Controller
         $user=User::findOrFail($id);
         $validator = Validator::make($request->all(), [
             'avatar' => 'nullable|image|mimes:jpeg,png,gif|max:5120',
-            'name' => 'required|string|max:255',
+            'name' => 'nullable|string|max:255',
             'email' => [
-                'required',
+                'nullable',
                 'email',
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
@@ -83,11 +83,11 @@ class UserController extends Controller
 
             $updatedData = [
                 'avatar' => $imageName,
-                'name' => $request->name,
-                'email'=> $request->email,
-                'gender'=> $request->gender,
-                'country'=> $request->country,
-                'bio'=> $request->bio,
+                'name' => $request->name ?? $user->name,
+                'email'=> $request->email ?? $user->email,
+                'gender'=> $request->gender ?? $user->gender,
+                'country'=> $request->country ?? $user->country,
+                'bio'=> $request->bio ?? $user->bio,
             ];
             User::where('id', $user->id)->update($updatedData);
             return $this->success($user, 'User updated successfully', '200');
