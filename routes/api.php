@@ -124,6 +124,8 @@ Route::middleware('auth:api')->group(function () {
             Route::get('/get/apply','getApply');
             Route::post('/mentor/apply_filter/update','applyFilterUpdate');
         });
+
+        Route::get('/mentor_reviews',[ReviewController::class,'index']);
     });
 
 
