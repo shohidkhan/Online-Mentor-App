@@ -36,7 +36,6 @@ class MenteeController extends Controller
         
         $user_id=auth('api')->user()->id;
         $user=User::findOrFail($user_id);
-        dd($user);
         $userData=[
             'grade_teach_id'=>$request->grade_teach_id,
             'username'=>$request->username,
