@@ -23,6 +23,7 @@ use App\Http\Controllers\Api\Mentor\HomeController as MentorHomeController;
 use App\Http\Controllers\Api\MentorshipSchedule\MentorshipScheduleController;
 use App\Http\Controllers\Api\MentorTopic\MentorTopicController;
 use App\Http\Controllers\Api\UserCategory\UserCategoryController;
+use App\Http\Controllers\Api\Mentor\Review\ReviewController as MentorReviewController;
 
 /*
 |--------------------------------------------------------------------------
@@ -125,7 +126,7 @@ Route::middleware('auth:api')->group(function () {
             Route::post('/mentor/apply_filter/update','applyFilterUpdate');
         });
 
-        Route::get('/mentor_reviews',[ReviewController::class,'index']);
+        Route::get('/mentor_reviews',[MentorReviewController::class,'index']);
     });
 
 
