@@ -1,25 +1,22 @@
 <p align="center">
-    <h1 align="center">❤️Laravel Stater Kit❤️</h1>
+    <h1 align="center">❤️Laravel Project Mentor and Mentee❤️</h1>
 </p>
 
-## Introduction 😍
-
-<p> A Laravel stater kit with a awesome admin panel setup, user login & logout, registation, status, delete, profile settings and system information and many more. </p>
 
 ## Contributor 😎
 
--   <a href="https://github.com/rhishi-kesh" target="_blank">Rhishi kesh</a>
+-   <a href="https://github.com/mizanurmillon" target="_blank">Md Mizanur Rahman</a>
 
 ## Installation 🤷‍♂
 
 To Install & Run This Project You Have To Follow Thoose Following Steps:
 
 ```sh
-git clone https://github.com/rhishi-kesh/Laravel-Stater-Kit-Craft.git
+git clone https://github.com/Webgenius0/kaleyram_laravel.git
 ```
 
 ```sh
-cd Laravel-Stater-Kit-Craft
+cd kaleyram_laravel
 ```
 
 ```sh
