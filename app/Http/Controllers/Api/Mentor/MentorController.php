@@ -18,7 +18,7 @@ class MentorController extends Controller
     public function index(Request $request){
         $user_id = auth('api')->user()->id;
 
-        $userData = User::select(['id','name','email','role','avatar'])->With('mentoreProfile:id,user_id,username,bio,grade_teach,university_name,gender,country,expertise,area_mentorship')->findOrFail($user_id);
+        $userData = User::select(['id','name','email','role','avatar','country','bio','gender'])->With('mentoreProfile:id,user_id,username,grade_teach_id,university_name,expertise,area_mentorship','mentoreProfile.gradeTeach')->findOrFail($user_id);
 
         return $this->success($userData,'Mentee data',200);
     }
