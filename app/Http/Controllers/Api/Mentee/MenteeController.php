@@ -17,7 +17,7 @@ class MenteeController extends Controller
     public function index(){
         $user_id = auth('api')->user()->id;
 
-        $userData = User::select(['id','name','email','role','avatar','country'])->With('menteeProfile:id,user_id,username,grade_teach,university_name,gender,country')->findOrFail($user_id);
+        $userData = User::select(['id','name','email','role','avatar','country'])->With('menteeProfile:id,user_id,grade_teach_id,username,university_name','menteeProfile.gradeTeach')->findOrFail($user_id);
 
         return $this->success($userData,'Mentee data',200);
     }
