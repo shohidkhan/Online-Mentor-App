@@ -36,6 +36,11 @@ class MenteeController extends Controller
         
         $user_id=auth('api')->user()->id;
         $user=User::findOrFail($user_id);
+
+        $user->update([
+            'country'=>$request->country
+        ]);
+
         $userData=[
             'grade_teach_id'=>$request->grade_teach_id,
             'username'=>$request->username,
@@ -46,7 +51,9 @@ class MenteeController extends Controller
         ],$userData
     );
 
-        return $this->success($menteeProfile,"Mentee's Profile Created Succesfully",200);
+        $user->load('menteeProfile');
+
+        return $this->success($user,"Mentee's Profile Created Succesfully",200);
 
     }
 
