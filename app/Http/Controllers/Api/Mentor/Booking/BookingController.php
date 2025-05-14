@@ -17,12 +17,14 @@ class BookingController extends Controller
         if($request->has("status")){
              $mentor=User::with('mentoreProfile')->findOrFail(auth('api')->user()->id);
               
-            $meetingBookinLists=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee","status"])->with('mentee:id,name,avatar','mentee.menteeProfile:id,user_id,university_name,grade_teach_id','mentee.menteeProfile.gradeTeach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where("mentor_id",$mentor->mentoreProfile->id)->where("status",$request->status)->get();
-            // return $meetingBookinLists;
-            if(empty($meetingBookinLists)){
+            $meetingBookingLists=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee","status"])->with('mentee:id,name,avatar','mentee.menteeProfile:id,user_id,university_name,grade_teach_id','mentee.menteeProfile.gradeTeach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where("mentor_id",$mentor->mentoreProfile->id)->where("status",$request->status)->get();
+            // return count($meetingBookingLists);
+            if(count($meetingBookingLists) <= 0){
                 return $this->error([],"No Meetings Found",422);
+            }else{
+
+                return $this->success($meetingBookingLists,"",200);
             }
-            return $this->success($meetingBookinLists,"",200);
         }
     }
 
@@ -39,7 +41,7 @@ class BookingController extends Controller
 
         
 
-        $bookingRequest=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee","status"])->with("mentee","timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->findOrFail($id);
+        $bookingRequest=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee","status"])->with("mentee",'mentee.menteeProfile.gradeTeach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->findOrFail($id);
    
         // return $bookingRequest->mentee;
         if(empty($bookingRequest)){
@@ -52,7 +54,7 @@ class BookingController extends Controller
                 "status"=>"scheduled",
                 "meet_link"=>$request->meet_link,
             ]);
-            $mentor=User::with('mantoreProfile')->findOrFail(auth('api')->user()->id);
+            $mentor=User::with('mentoreProfile')->findOrFail(auth('api')->user()->id);
             $bookingRequest->mentee->notify(new BookingAcceptNotfication(
                 $mentor->name,
                 $bookingRequest->timeSlot->start_time,
@@ -61,7 +63,7 @@ class BookingController extends Controller
                 $bookingRequest->meet_link,
                 "Your booked meeting has accepted."
             ));
-            return $this->success($bookingRequest,"The booking request accpeted",200);
+            return $this->success($bookingRequest,"The booking request accepted",200);
         }
 
         

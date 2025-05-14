@@ -82,7 +82,7 @@ class BookingController extends Controller
 
         if($request->has("status")){
             $menteeBookinLists=Booking::where("user_id",auth('api')->user()->id)->where("status",$request->status)->get();
-            if(empty($menteeBookinLists)){
+            if(count($menteeBookinLists) <=0){
                 return $this->error([],"No Meetings Found",422);
             }
             return $this->success($menteeBookinLists,"",200);
