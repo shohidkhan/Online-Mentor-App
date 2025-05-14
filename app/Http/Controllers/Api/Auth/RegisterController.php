@@ -140,7 +140,11 @@ class RegisterController extends Controller
                     }
 
                 } else {
-                    $flags = true;
+                    if ($user->menteeProfile != null) {
+                        $flags = true;
+                    } else {
+                        $flags = false;
+                    }
                 }
 
 

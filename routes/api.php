@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\FAQ\FAQController;
 use App\Http\Controllers\Api\Mentee\Booking\BookingController ;
 use App\Http\Controllers\Api\Mentor\Booking\BookingController as MentorBookingController;
+use App\Http\Controllers\Api\Mentor\MentorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\Auth\LoginController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Api\WorkLifeBalance\WorkLifeBalanceController;
 use App\Http\Controllers\Api\ParentCommunication\ParentCommunicationController;
 use App\Http\Controllers\Api\ConflictWithColleague\ConflictWithColleagueController;
 use App\Http\Controllers\Api\Mentee\HomeController;
+use App\Http\Controllers\Api\Mentee\MenteeController;
 use App\Http\Controllers\Api\Mentee\Review\ReviewController;
 use App\Http\Controllers\Api\Mentor\HomeController as MentorHomeController;
 use App\Http\Controllers\Api\MentorshipSchedule\MentorshipScheduleController;
@@ -53,18 +55,21 @@ Route::controller(LoginController::class)->group(function(){
 
 Route::middleware('auth:api')->group(function () {
     Route::controller(UserController::class)->group(function(){
-        Route::put('/user/profile/update',[UserController::class,'userUpdate'])->name('user.update');
+        Route::post('/user/profile/update',[UserController::class,'userUpdate'])->name('user.update');
         Route::get('/user/data','userData')->name('user.data');
         Route::post('/user/logout', 'logout')->name('user.logout');
         Route::post('password/reset', 'resetPassword')->name('user.password.reset');
-        Route::put("/user/update_password", 'updatePassword')->name('user_update.password');
+        Route::post("/user/update_password", 'updatePassword')->name('user_update.password');
+         // user profile pic update
+
+        Route::post('/user/avatar/update','userAvatarUpdate');
     });
 
     // mentorship schedule post routes
     Route::controller(MentorshipScheduleController::class)->group(function(){
         Route::post('/store_mentorship_schedule',  'store')->name('mentorship_schedule.store');
         Route::get("/show_mentorship_schedule/{id}",  'show')->name('mentorship_schedule.show');
-        Route::put("/edit_schedule_time/{id}","update")->name("edit_schedule_time.update");
+        Route::post("/edit_schedule_time/{id}","update")->name("edit_schedule_time.update");
         Route::delete("/delete_schedule_time/{id}","destroy")->name("delete_schedule_time.destroy");
     });
 
@@ -92,6 +97,12 @@ Route::middleware('auth:api')->group(function () {
             Route::get("/mentee_booking_lists","menteeBookingLists")->name("mentee_booking_lists");
             Route::get("/mentee_booking_details/{id}","menteBookingDetails")->name("mentee_booking_details");
         });
+
+        Route::controller(MenteeController::class)->group(function(){
+            Route::post("/create/mentee/profile","store");
+            Route::post('/mentee/professional_info/update','professionalUpdate');
+            Route::get('/get/mentee/data','index');
+        });
     });
 
 
@@ -105,11 +116,21 @@ Route::middleware('auth:api')->group(function () {
             Route::get("/mentor_booking_lists","mentorBookingLists")->name("mentor_booking_lists");
             Route::put("/accept_booking_request/{id}","acceptBookingRequest")->name("accept_booking_request");
         });
+
+        Route::controller(MentorController::class)->group(function(){
+            Route::post("/create/mentor/profile","store");
+            Route::post('/mentor/professional_info/update','professionalUpdate');
+            Route::get('/get/mentor/data','index');
+            Route::get('/get/apply','getApply');
+            Route::post('/mentor/apply_filter/update','applyFilterUpdate');
+        });
     });
 
 
     //mentee and mentor can store category through this api
     Route::post('/store_user_category', [UserCategoryController::class, 'store'])->name('user_category.store');
+
+   
 
 
     
