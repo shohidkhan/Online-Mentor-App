@@ -15,15 +15,16 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')->cascadeOnUpdate()->cascadeOnDelete();
+            $table->unsignedBigInteger('grade_teach_id');
+            $table->foreign('grade_teach_id')->references('id')->on('grade_teaches')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('hourly_fee');
-            $table->string('grade_teach');
-            $table->string('country');
+           
             $table->string('username');
             $table->string('university_name');
-            $table->string('expertise');
+            $table->string('expertise')->nullable();
             $table->string('area_mentorship');
-            $table->string('years_of_experience');
-            $table->string('language');
+            $table->string('language')->nullable();
+           
             $table->unsignedBigInteger('curriculum_id');
             $table->foreign('curriculum_id')->references('id')->on('curriculums')->cascadeOnUpdate()->cascadeOnDelete();
             $table->unsignedBigInteger('class_management_id');

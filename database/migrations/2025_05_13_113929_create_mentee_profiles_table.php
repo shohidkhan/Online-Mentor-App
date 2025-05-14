@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('mentee_profiles', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete()->cascadeOnUpdate();            
-            $table->string('grade_teach')->nullable();
-            $table->string('country')->nullable();
-            $table->string('username')->nullable();
+            $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete()->cascadeOnUpdate(); 
+            $table->unsignedBigInteger('grade_teach_id');
+            $table->foreign('grade_teach_id')->references('id')->on('grade_teaches')->cascadeOnUpdate()->cascadeOnDelete();           
+            $table->string('username');
+            $table->string('university_name')->nullable();
             $table->timestamps();
         });
     }

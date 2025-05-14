@@ -60,6 +60,9 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/user/logout', 'logout')->name('user.logout');
         Route::post('password/reset', 'resetPassword')->name('user.password.reset');
         Route::post("/user/update_password", 'updatePassword')->name('user_update.password');
+         // user profile pic update
+
+        Route::post('/user/avatar/update','userAvatarUpdate');
     });
 
     // mentorship schedule post routes
@@ -97,6 +100,8 @@ Route::middleware('auth:api')->group(function () {
 
         Route::controller(MenteeController::class)->group(function(){
             Route::post("/create/mentee/profile","store");
+            Route::post('/mentee/professional_info/update','professionalUpdate');
+            Route::get('/get/mentee/data','index');
         });
     });
 
@@ -114,12 +119,18 @@ Route::middleware('auth:api')->group(function () {
 
         Route::controller(MentorController::class)->group(function(){
             Route::post("/create/mentor/profile","store");
+            Route::post('/mentor/professional_info/update','professionalUpdate');
+            Route::get('/get/mentor/data','index');
+            Route::get('/get/apply','getApply');
+            Route::post('/mentor/apply_filter/update','applyFilterUpdate');
         });
     });
 
 
     //mentee and mentor can store category through this api
     Route::post('/store_user_category', [UserCategoryController::class, 'store'])->name('user_category.store');
+
+   
 
 
     

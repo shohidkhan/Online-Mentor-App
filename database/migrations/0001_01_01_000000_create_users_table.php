@@ -17,11 +17,11 @@ return new class extends Migration
             $table->string('email')->unique();
             
             $table->timestamp('email_verified_at')->nullable();
-            $table->text('bio')->nullable();
             
-            $table->enum('gender',['male','female','other'])->nullable();
             $table->enum('role', ['admin', 'user', 'mentee', 'mentor'])->default('user');
-            
+             $table->string('country')->nullable();
+             $table->text('bio')->nullable();
+            $table->enum('gender',['male','female','other'])->nullable();
             $table->enum('status',['active','inactive'])->default('active');
             $table->string('password');
             $table->string('avatar')->nullable();

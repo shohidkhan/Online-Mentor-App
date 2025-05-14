@@ -62,4 +62,8 @@ class MentorProfile extends Model
     public function Bookings(){
         return $this->hasMany(Booking::class,'mentor_id','id');
     }
+
+    public function gradeTeach(){
+        return $this->belongsTo(GradeTeach::class);
+    }
 }

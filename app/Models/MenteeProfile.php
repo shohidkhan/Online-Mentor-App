@@ -11,4 +11,8 @@ class MenteeProfile extends Model
     public function user(){
         return $this->belongsTo(User::class);
     }
+
+    public function gradeTeach(){
+        return $this->belongsTo(GradeTeach::class);
+    }
 }

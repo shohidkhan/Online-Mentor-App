@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
+use Exception;
 use App\Models\User;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use App\Models\MentorProfile;
 use Illuminate\Validation\Rule;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use App\Http\Controllers\Controller;
-use App\Models\MentorProfile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -26,7 +27,7 @@ class UserController extends Controller
     public function userData()
     {
         $id = auth('api')->user()->id;
-        $user = User::with('mentoreProfile')->findOrFail($id);
+        $user = User::with('mentoreProfile','menteeProfile')->findOrFail($id);
         if (!$user) {
             return $this->error([], 'User Not Found', 404);
         }
@@ -56,10 +57,7 @@ class UserController extends Controller
             'gender' => 'required|in:male,female,other',
             'country'=>'nullable|string|max:255',
             //bio long text validation
-            'bio'=>'nullable|string|max:1000',
-            'grade_tech'=>'required|string|max:255',
-            'university_name'=>'nullable|string|max:255',
-            'username'=>'nullable|string|max:255',
+            'bio'=>'nullable|string|max:1000'
         ]);
       
 
@@ -69,7 +67,7 @@ class UserController extends Controller
 
         try {
               //user avator
-              if ($request->hasFile('avatar')) {
+            if ($request->hasFile('avatar')) {
                 if ($user->avatar) {
                     $previousImagePath = public_path($user->avatar);
                     if (file_exists($previousImagePath)) {
@@ -83,70 +81,53 @@ class UserController extends Controller
                 $imageName = $user->avatar;
             }
 
-            $commonData = [
+            $updatedData = [
                 'avatar' => $imageName,
                 'name' => $request->name,
                 'email'=> $request->email,
                 'gender'=> $request->gender,
                 'country'=> $request->country,
                 'bio'=> $request->bio,
-                'grade_teach'=> $request->grade_tech,
-                'university_name'=> $request->university_name,
-                'username'=> $request->username,
             ];
-
-            if($user->role=='mentee'){
-              
-                //update mentee profile
-                
-                
-                User::where('id', $user->id)->update($commonData);
-            }else{
-                $mentorValidator = Validator::make($request->all(), [
-                    'hourly_fee' => 'required|numeric|max:1000',
-                    'curriculum_id'=>'nullable|exists:curriculums,id',
-                    'class_management_id'=>'nullable|exists:class_managements,id',
-                    'parent_communication_id'=>'nullable|exists:parent_communications,id',
-                    'work_life_balance_id'=>'nullable|exists:work_life_balances,id',
-                    'managing_stress_id'=>'nullable|exists:managing_stresses,id',
-                    'conflict_with_colleagues_id'=>'nullable|exists:conflict_with_colleagues,id',
-                    'other'=>'nullable',
-                    'expertise_area'=>'nullable|string|max:255',
-                    'area_mentorship'=>'nullable|string|max:255',
-                    'years_of_experience'=>'nullable|numeric|max:100',
-                    'language'=>'nullable|string|max:255',
-                ]);
-
-                if ($mentorValidator->fails()) {
-                    return $this->error([], $mentorValidator->errors()->first(), 422);
-                }
-                $mentorData =  [
-                    'user_id' => $user->id,
-                    'avatar' => $imageName,
-                    'hourly_fee'=> $request->hourly_fee,
-                    'curriculum_id'=>$request->curriculum_id,
-                    'class_management_id'=>$request->class_management_id,
-                    'parent_communication_id'=>$request->parent_communication_id,
-                    'work_life_balance_id'=>$request->work_life_balance_id,
-                    'managing_stress_id'=>$request->managing_stress_id,
-                    'conflict_with_colleagues_id'=>$request->conflict_with_colleagues_id,
-                    'other'=>$request->other,
-                    'experties'=>$request->experties,
-                    'area_mentorship'=>$request->area_mentorship,
-                    'years_of_experience'=>$request->years_of_experience,
-                    'language'=>$request->language,
-                ];
-                User::where('id', $user->id)->update($commonData);
-                MentorProfile::updateOrCreate([
-                    'user_id'=> $user->id,
-                ],
-                $mentorData);
-            
-            }
-
+            User::where('id', $user->id)->update($updatedData);
             return $this->success($user, 'User updated successfully', '200');
         } catch (\Exception $e) {
             return $this->error([], $e->getMessage(), 500);
+        }
+    }
+
+
+    public function userAvatarUpdate(Request $request){
+        try{
+            $validator = Validator::make($request->all(), [
+                'avatar' => 'nullable|image|mimes:jpeg,png,gif|max:5120',
+            ]);
+            $id = auth('api')->user()->id;
+            $user=User::findOrFail($id);
+            if ($validator->fails()) {
+                return $this->error([], $validator->errors()->first(), 422);
+            }
+            //user avator
+                if ($request->hasFile('avatar')) {
+                    if ($user->avatar) {
+                        $previousImagePath = public_path($user->avatar);
+                        if (file_exists($previousImagePath)) {
+                            unlink($previousImagePath);
+                        }
+                    }
+
+                    $image = $request->file('avatar');
+                    $imageName = uploadImage($image, 'User/Avatar');
+                } else {
+                    $imageName = $user->avatar;
+                }
+
+                $user->avatar = $imageName;
+                $user->save();
+                return $this->success([],'Profile Picture Updated',200);
+
+        }catch(Exception $e){
+            return $this->error([], $e->getMessage(),500);
         }
     }
     
