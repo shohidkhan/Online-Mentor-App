@@ -53,10 +53,16 @@ class LoginController extends Controller
         $validator = Validator::make($request->all(), [
             'email'    => 'required|email',
             'password' => 'required',
+            'role'    => 'required',
         ]);
 
         if ($validator->fails()) {
             return $this->error([], $validator->errors(), 422);
+        }
+
+        $IsUser=User::Where('email',$request->email)->first();
+        if(!$IsUser){
+            return $this->error([], 'User not found', 404);
         }
 
         $credentials = $request->only('email', 'password');
@@ -66,6 +72,12 @@ class LoginController extends Controller
         }
 
         $user = auth('api')->user();
+
+        if($IsUser->role == $request->role){
+            $isMentee = true;
+        }else{
+            $isMentee = false;
+        }
 
         if ($user->role == 'mentor') {
             if ($user->mentoreProfile != null) {
@@ -87,6 +99,7 @@ class LoginController extends Controller
             'name'  => $user->name,
             'email' => $user->email,
             'role'  => $user->role,
+            'isMentee' => $isMentee,
             'flags' => $flags,
             'token' => $token,
         ];
