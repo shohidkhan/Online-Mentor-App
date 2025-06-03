@@ -24,6 +24,7 @@ return new class extends Migration
             $table->enum('gender',['male','female','other'])->nullable();
             $table->enum('status',['active','inactive'])->default('active');
             $table->string('password');
+            $table->string('token')->nullable();
             $table->string('avatar')->nullable();
             $table->string('provider')->nullable(); // Field to store social provider name (e.g., 'google', 'facebook')
             $table->string('provider_id')->nullable(); // Field to store the unique ID from the social provider
