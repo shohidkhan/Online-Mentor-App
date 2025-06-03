@@ -42,6 +42,7 @@ Route::controller(RegisterController::class)->group(function(){
     Route::post('/user/register', 'userRegister')->name('user.register');
     Route::post('/otp/verify', 'otpVarify')->name('user.verify');
     Route::post('/user/otp/resend', 'otpResend')->name('user.otp.resend');
+
 });
 
 
@@ -51,8 +52,9 @@ Route::controller(LoginController::class)->group(function(){
     Route::post("/verify/otp/send", 'emailVarify')->name('user.otp.send');
     Route::post('/otp/verify/reset', 'otpVarify')->name('user.otp.verify');
     Route::post('/otp/resend', 'otpResend')->name('user.otp.resend.password');
+    Route::post('password/reset',  'resetPassword');
 });
-Route::post("/user/update_password", [UserController::class,'updatePassword'])->name('user_update.password');
+
 
 
 Route::middleware('auth:api')->group(function () {
@@ -60,8 +62,8 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/user/profile/update',[UserController::class,'userUpdate'])->name('user.update');
         Route::get('/user/data','userData')->name('user.data');
         Route::post('/user/logout', 'logout')->name('user.logout');
-        // Route::post('password/reset', 'resetPassword')->name('user.password.reset');
 
+        Route::post("/user/update_password", [UserController::class,'updatePassword'])->name('user_update.password');
          // user profile pic update
 
         Route::post('/user/avatar/update','userAvatarUpdate');
@@ -140,6 +142,8 @@ Route::middleware('auth:api')->group(function () {
 
 
 });
+
+
 
 
 //get curriculum data

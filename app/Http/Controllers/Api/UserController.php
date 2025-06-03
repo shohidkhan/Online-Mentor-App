@@ -163,8 +163,10 @@ class UserController extends Controller
         try{
 
             $validator = Validator::make($request->all(), [
+                'old_password' => 'required|min:8',
                 'password' => 'required|min:8|confirmed',
             ]);
+
             if($validator->fails()){
                 return $this->error([], $validator->errors()->first(), 422);
             }

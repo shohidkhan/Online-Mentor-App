@@ -231,11 +231,6 @@ class LoginController extends Controller
             'email'    => 'required|email|exists:users,email',
             'password' => [
                 'required',
-                Password::min(8)
-                    ->letters()
-                    ->mixedCase()
-                    ->symbols()
-                    ->numbers(),
                 'confirmed',
             ],
         ]);
