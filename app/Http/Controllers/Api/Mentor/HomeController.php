@@ -16,8 +16,8 @@ class HomeController extends Controller
         $mentor=User::with('mentoreProfile')->findOrFail(auth('api')->user()->id);
         // return $mentor;
         $available_meetings= Booking::select(["id","user_id","time_slot_id","mentor_schedule_id"])->with('mentee:id,name,avatar',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where('mentor_id',$mentor->mentoreProfile->id)->where("status","scheduled")->get();
-        
-        if(empty($available_meetings)){
+
+        if($available_meetings->isEmpty()){
             return $this->error([],"Not Found upcoming Meetings",422);
         }
 
@@ -26,7 +26,7 @@ class HomeController extends Controller
 
 
     public function meetingDetails($id){
-        $meetingDetails=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee"])->with('mentee:id,name,avatar,university_name,grade_teach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->findOrFail($id);
+        $meetingDetails=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee"])->with('mentee:id,name,avatar,university_name,grade_teach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->find($id);
 
         if(empty($meetingDetails)){
             return $this->error([],"Not Found Meeting Details",422);
@@ -35,5 +35,5 @@ class HomeController extends Controller
     }
 
 
-    
+
 }

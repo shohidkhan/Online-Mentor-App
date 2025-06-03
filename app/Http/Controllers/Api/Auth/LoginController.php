@@ -53,11 +53,21 @@ class LoginController extends Controller
         $validator = Validator::make($request->all(), [
             'email'    => 'required|email',
             'password' => 'required',
+            // 'role'    => 'required',
         ]);
 
         if ($validator->fails()) {
             return $this->error([], $validator->errors(), 422);
         }
+
+
+        $IsUser=User::Where('email',$request->email)->first();
+
+        // return $IsUser;
+        if(!$IsUser){
+            return $this->error([], 'User not found', 404);
+        }
+
 
         $credentials = $request->only('email', 'password');
 
@@ -88,6 +98,7 @@ class LoginController extends Controller
             'email' => $user->email,
             'flags' => $flags,
             'token' => $token,
+            'role'  => $user->role,
         ];
 
         return $this->success($responseData, 'User authenticated successfully', 200);

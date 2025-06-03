@@ -15,8 +15,8 @@ class BookingController extends Controller
     use ApiResponse;
     public function mentorBookingLists(Request $request){
         if($request->has("status")){
-             $mentor=User::with('mentoreProfile')->findOrFail(auth('api')->user()->id);
-              
+            $mentor=User::with('mentoreProfile')->find(auth('api')->user()->id);
+
             $meetingBookingLists=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee","status"])->with('mentee:id,name,avatar','mentee.menteeProfile:id,user_id,university_name,grade_teach_id','mentee.menteeProfile.gradeTeach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->where("mentor_id",$mentor->mentoreProfile->id)->where("status",$request->status)->get();
             // return count($meetingBookingLists);
             if(count($meetingBookingLists) <= 0){
@@ -29,8 +29,8 @@ class BookingController extends Controller
     }
 
     public function acceptBookingRequest(Request $request,$id){
-        
-  
+
+
         $validator=Validator::make($request->all(), [
             "meet_link"=> "required|string",
         ]);
@@ -39,10 +39,10 @@ class BookingController extends Controller
             return $this->error([],$validator->errors()->first(),422);
         }
 
-        
+
 
         $bookingRequest=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee","status"])->with("mentee",'mentee.menteeProfile.gradeTeach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->findOrFail($id);
-   
+
         // return $bookingRequest->mentee;
         if(empty($bookingRequest)){
             return $this->error([],"Not Found this booking request",422);
@@ -66,7 +66,7 @@ class BookingController extends Controller
             return $this->success($bookingRequest,"The booking request accepted",200);
         }
 
-        
+
         return $this->error([],"Already you have accepted the meeting request",422);
 
 
