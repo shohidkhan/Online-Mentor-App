@@ -49,9 +49,11 @@ class MenteeController extends Controller
             'user_id'=> $user_id
         ],$userData);
 
-        $user->load('menteeProfile');
+        $menteeProfile->load([
+            'gradeTeach:id,title','user:id,name,email,avatar'
+        ]);
 
-        return $this->success($user,"Mentee's Profile Created Succesfully",200);
+        return $this->success($menteeProfile,"Mentee's Profile Created Succesfully",200);
 
     }
 

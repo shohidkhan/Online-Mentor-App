@@ -68,12 +68,12 @@ class MentorController extends Controller
         ];
         $mentorProfile=MentorProfile::updateOrCreate(
             ['user_id'=>$user_id ], $userData);
-        $user->load('mentoreProfile');
-
-        return $this->success($user,'Mentor Profile Created.',200);								
+        // $user->load(['mentoreProfile','mentoreProfile.gradeTeach']);
+        $mentorProfile->load(['gradeTeach','user','curriculum','classManagement','parentCommunication','workLifeBalance','managingStress','conflictWithColleagues']);
+        return $this->success($mentorProfile,'Mentor Profile Created.',200);
     }
 
-   
+
     public function professionalUpdate(Request $request){
         $validator=Validator::make($request->all(),[
             'university_name'=>'nullable|string',
@@ -98,7 +98,7 @@ class MentorController extends Controller
             'grade_teach_id'=>$request->grade_teach_id ?? $user->mentoreProfile->grade_teach_id,
             'expertise'=>$request->expertise ?? $user->mentoreProfile->expertise
         ]);
-        
+
 
         return $this->success($user,'Mentor Professional information updated',200);
 
@@ -123,7 +123,7 @@ class MentorController extends Controller
             'work_life_balance_id'=>'nullable|exists:work_life_balances,id',
             'managing_stress_id'=>'nullable|exists:managing_stresses,id',
             'conflict_with_colleagues_id'=>'nullable|exists:conflict_with_colleagues,id',
-            'other'=>'nullable',         
+            'other'=>'nullable',
         ]);
 
         if($validator->fails()){

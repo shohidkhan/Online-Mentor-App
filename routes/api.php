@@ -178,5 +178,7 @@ Route::get("/faq", [FAQController::class, 'index'])->name('faq.index');
 
 Route::get('/categories',[CategoryController::class,'index'])->name('category.index');
 
+// Route::get
+
 
 
