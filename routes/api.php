@@ -51,6 +51,7 @@ Route::controller(LoginController::class)->group(function(){
     Route::post('/otp/verify/reset', 'otpVarify')->name('user.otp.verify');
     Route::post('/otp/resend', 'otpResend')->name('user.otp.resend.password');
 });
+Route::post("/user/update_password", [UserController::class,'updatePassword'])->name('user_update.password');
 
 
 Route::middleware('auth:api')->group(function () {
@@ -58,8 +59,8 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/user/profile/update',[UserController::class,'userUpdate'])->name('user.update');
         Route::get('/user/data','userData')->name('user.data');
         Route::post('/user/logout', 'logout')->name('user.logout');
-        Route::post('password/reset', 'resetPassword')->name('user.password.reset');
-        Route::post("/user/update_password", 'updatePassword')->name('user_update.password');
+        // Route::post('password/reset', 'resetPassword')->name('user.password.reset');
+
          // user profile pic update
 
         Route::post('/user/avatar/update','userAvatarUpdate');
@@ -130,11 +131,11 @@ Route::middleware('auth:api')->group(function () {
     //mentee and mentor can store category through this api
     Route::post('/store_user_category', [UserCategoryController::class, 'store'])->name('user_category.store');
 
-   
 
 
-    
-   
+
+
+
 });
 
 
