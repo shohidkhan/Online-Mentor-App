@@ -9,9 +9,9 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Mail;
 
-class MeetingBookNotification extends Notification implements ShouldQueue
+class MeetingBookNotification extends Notification
 {
-    use Queueable;
+
 
     public $mentorName;
     public $meetingStart;
@@ -62,7 +62,7 @@ class MeetingBookNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable)
     {
         // If the channel is 'mail', send an email notification.
-      
+
             return (new MeetingBookMail(
                 $this->mentorName,
                 $this->meetingStart,
@@ -72,7 +72,7 @@ class MeetingBookNotification extends Notification implements ShouldQueue
                 $this->message,
                 $notifiable->name
             ))->to($notifiable->email);
- 
+
     }
 
     /**
@@ -83,7 +83,7 @@ class MeetingBookNotification extends Notification implements ShouldQueue
     public function toArray(object $notifiable)
     {
         // If the channel is 'database', return data to store in the database.
-       
+
             if($this->channel==['database']){
                 return [
                     'mentee_name' => $this->mentee,

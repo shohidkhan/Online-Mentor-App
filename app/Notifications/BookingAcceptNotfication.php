@@ -8,9 +8,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class BookingAcceptNotfication extends Notification implements ShouldQueue
+class BookingAcceptNotfication extends Notification
 {
-    use Queueable;
+
 
 
     public $mentor_name;
@@ -46,7 +46,7 @@ class BookingAcceptNotfication extends Notification implements ShouldQueue
      * Get the mail representation of the notification.
      */
     public function toMail(object $notifiable)
-    {  
+    {
         return (new BookingAcceptMail(
             $notifiable->name,
             $this->mentor_name,

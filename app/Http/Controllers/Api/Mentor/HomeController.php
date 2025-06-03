@@ -26,9 +26,9 @@ class HomeController extends Controller
 
 
     public function meetingDetails($id){
-        $meetingDetails=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee"])->with('mentee:id,name,avatar,university_name,grade_teach',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date")->find($id);
+        $meetingDetails=Booking::select(["id","user_id","time_slot_id","mentor_schedule_id","meet_link","fee"])->with('mentee:id,name,avatar',"timeSlot:id,start_time,end_time","mentorSchedule:id,schedule_date","mentee.menteeProfile:id,user_id,university_name,grade_teach_id","mentee.menteeProfile.gradeTeach:id,title")->find($id);
 
-        if(empty($meetingDetails)){
+        if(!$meetingDetails){
             return $this->error([],"Not Found Meeting Details",422);
         }
          return $this->success($meetingDetails,"Meetings Details",200);
