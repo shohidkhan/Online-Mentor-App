@@ -88,7 +88,7 @@ class MentorController extends Controller
         }
 
         $user_id=auth('api')->user()->id;
-        $user=User::with('mentoreProfile','mentoreProfile.gradeTeach')->findOrFail($user_id);
+        $user=User::with('mentoreProfile:id,user_id,grade_teach_id,university_name,language,area_mentorship,expertise','mentoreProfile.gradeTeach')->findOrFail($user_id);
 
         $user->mentoreProfile()->update([
             'user_id'=> $user_id,
@@ -111,6 +111,15 @@ class MentorController extends Controller
         if(empty($user)){
             return $this->error($user,'No Data Found',404);
         }
+        $user->mentoreProfile->load([
+            'curriculum:id,title',
+            'classManagement:id,title',
+            'parentCommunication:id,title',
+            'workLifeBalance:id,title',
+            'managingStress:id,title',
+            'conflictWithColleagues:id,title',
+            'gradeTeach:id,title'
+        ]);
 
         return $this->success($user,'Mentor Apply',200);
     }
