@@ -53,7 +53,6 @@ class LoginController extends Controller
         $validator = Validator::make($request->all(), [
             'email'    => 'required|email',
             'password' => 'required',
-            // 'role'    => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -68,7 +67,6 @@ class LoginController extends Controller
             return $this->error([], 'User not found', 404);
         }
 
-
         $credentials = $request->only('email', 'password');
 
         if (! $token = auth('api')->attempt($credentials)) {
@@ -76,6 +74,8 @@ class LoginController extends Controller
         }
 
         $user = auth('api')->user();
+
+
 
         if ($user->role == 'mentor') {
             if ($user->mentoreProfile != null) {
@@ -96,9 +96,9 @@ class LoginController extends Controller
             'id'    => $user->id,
             'name'  => $user->name,
             'email' => $user->email,
+            'role'  => $user->role,
             'flags' => $flags,
             'token' => $token,
-            'role'  => $user->role,
         ];
 
         return $this->success($responseData, 'User authenticated successfully', 200);

@@ -21,7 +21,7 @@ class MenteeController extends Controller
 
         return $this->success($userData,'Mentee data',200);
     }
-    
+
     public function store(Request $request){
         $validator=Validator::make($request->all(),[
             'grade_teach_id'=>'required|exists:grade_teaches,id',
@@ -33,7 +33,7 @@ class MenteeController extends Controller
             return $this->error([],$validator->errors(),422);
         }
 
-        
+
         $user_id=auth('api')->user()->id;
         $user=User::findOrFail($user_id);
         $user->update([
@@ -43,7 +43,7 @@ class MenteeController extends Controller
         $userData=[
             'grade_teach_id'=>$request->grade_teach_id,
             'username'=>$request->username,
-        ];       
+        ];
         // dd($user);
         $menteeProfile=MenteeProfile::updateOrCreate([
             'user_id'=> $user_id
@@ -56,7 +56,7 @@ class MenteeController extends Controller
     }
 
 
-   
+
 
 
     public function professionalUpdate(Request $request){

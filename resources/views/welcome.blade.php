@@ -35,7 +35,7 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            background-color: #3b82f6;
+            background-color: #FFB400;
             /* Tailwind's bg-blue-500 */
             text-align: center;
         }
@@ -96,7 +96,7 @@
         }
 
         .bg-blue-500 {
-            background-color: #3b82f6;
+            background-color: #FFB400;
         }
 
         /* Button styles */
