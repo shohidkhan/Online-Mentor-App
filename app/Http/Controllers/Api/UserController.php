@@ -59,7 +59,7 @@ class UserController extends Controller
             //bio long text validation
             'bio'=>'nullable|string|max:1000'
         ]);
-      
+
 
         if ($validator->fails()) {
             return $this->error([], $validator->errors()->first(), 422);
@@ -130,7 +130,7 @@ class UserController extends Controller
             return $this->error([], $e->getMessage(),500);
         }
     }
-    
+
 
     /**
      * Logout the authenticated user's account
@@ -155,7 +155,7 @@ class UserController extends Controller
 
     /**
      * Reset the authenticated user's password
-     
+
      * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
 
@@ -163,7 +163,6 @@ class UserController extends Controller
         try{
 
             $validator = Validator::make($request->all(), [
-                'old_password' => 'required',
                 'password' => 'required|min:8|confirmed',
             ]);
             if($validator->fails()){
