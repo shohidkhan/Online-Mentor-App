@@ -15,16 +15,20 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            
+
             $table->timestamp('email_verified_at')->nullable();
-            
+
             $table->enum('role', ['admin', 'user', 'mentee', 'mentor'])->default('user');
-             $table->string('country')->nullable();
-             $table->text('bio')->nullable();
+            $table->string('country')->nullable();
+            $table->text('bio')->nullable();
             $table->enum('gender',['male','female','other'])->nullable();
             $table->enum('status',['active','inactive'])->default('active');
             $table->string('password');
             $table->string('avatar')->nullable();
+            $table->string('avatar')->nullable();
+            $table->string('provider')->nullable(); // Field to store social provider name (e.g., 'google', 'facebook')
+            $table->string('provider_id')->nullable(); // Field to store the unique ID from the social provider
+            $table->boolean('agree_to_terms')->default(false); // Field to store agreement to terms
             $table->rememberToken();
             $table->timestamps();
         });
