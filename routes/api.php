@@ -134,7 +134,9 @@ Route::middleware('auth:api')->group(function () {
 
 
     //mentee and mentor can store category through this api
-    Route::post('/store_user_category', [UserCategoryController::class, 'store'])->name('user_category.store');
+    Route::post('/store_user_category', [UserCategoryController::class, 'store']);
+    Route::get('/get_user_category', [UserCategoryController::class, 'getUserCategory']);
+    Route::post('/update_user_category', [UserCategoryController::class, 'updateUserCategory']);
 
 
 
