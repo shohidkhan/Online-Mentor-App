@@ -41,7 +41,7 @@ class MentorshipScheduleController extends Controller
             $mentorProfile = MentorProfile::where('user_id', $userId)->first();
 
 
-            
+
             $mentorshipSchedule = MentorshipSchedule::create([
                 "mentor_profile_id" => $mentorProfile->id,
                 "schedule_date" => Carbon::parse($request->schedule_date)->format('Y-m-d'),
@@ -53,8 +53,9 @@ class MentorshipScheduleController extends Controller
                     "end_time"=> $request->end_time[$key],
                 ]);
             }
-            $mentorshipSchedules = MentorshipSchedule::with("scheduleTimeSlots")->where('mentor_profile_id', $mentorProfile->id)->get();
+            $mentorshipSchedules = MentorshipSchedule::with("scheduleTimeSlots",'mentorProfile')->where('mentor_profile_id', $mentorProfile->id)->get();
             DB::commit();
+            $mentorshipSchedule->load(['scheduleTimeSlots','mentorProfile']);
             return $this->success($mentorshipSchedules, 'Schedules added successfully', '200');
         }catch(\Exception $e){
             DB::rollBack();
@@ -65,9 +66,9 @@ class MentorshipScheduleController extends Controller
 
 
     public function show($id){
-        
+
         // return $date;
-        $data=MentorshipSchedule::with("scheduleTimeSlots")->where('id', $id)->get();
+        $data=MentorshipSchedule::with("scheduleTimeSlots","mentorProfile:id,username,hourly_fee,university_name,expertise,area_mentorship,language")->where('id', $id)->get();
 
         if($data->isEmpty()){
             return $this->error([],'Data not found', 404);
@@ -92,7 +93,9 @@ class MentorshipScheduleController extends Controller
         $scheduleTimeSlot->end_time = $request->end_time;
         $scheduleTimeSlot->save();
 
-        return $this->success([],"Schedule time updated successfully", 200);
+        $scheduleTimeSlot->load(['mentorshipSchedule']);
+
+        return $this->success($scheduleTimeSlot,"Schedule time updated successfully", 200);
     }
 
     public function destroy($id){

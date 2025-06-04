@@ -15,7 +15,7 @@ class ReviewController extends Controller
 
     public function index(Request $request){
         // dd($request->mentor_id);
-        $reviews = Review::where('mentor_id',$request->mentor_id)->orderBy('created_at','desc')->get();
+        $reviews = Review::with('mentee','mentor')->where('mentor_id',$request->mentor_id)->orderBy('created_at','desc')->get();
         if($reviews->isEmpty()){
             return $this->error([],"No review found",422);
         }
@@ -46,6 +46,8 @@ class ReviewController extends Controller
             "rating"=>$request->rating,
             "review"=> $request->review,
         ]);
+
+        $review->load(['mentee:id,name,avatar','mentor']);
 
         return $this->success($review,"Thank for your review",200);
     }

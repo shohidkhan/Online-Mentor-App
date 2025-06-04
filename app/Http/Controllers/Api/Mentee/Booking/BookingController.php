@@ -72,6 +72,8 @@ class BookingController extends Controller
            $user->name
         ));
 
+        $booking->load('mentee:id,name,email','mentor:id,hourly_fee,username,university_name,expertise,area_mentorship,language','timeSlot:id,start_time,end_time','mentorSchedule:id,schedule_date');
+
         return $this->success($booking,"We have emailed you the meeting details",200);
     }
 

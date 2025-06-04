@@ -106,7 +106,7 @@ class MentorController extends Controller
 
     public function getApply(){
         $user_id=auth('api')->user()->id;
-        $user=User::select(['id'])->With('mentoreProfile:id,user_id,curriculum_id,class_management_id,parent_communication_id,work_life_balance_id,managing_stress_id,conflict_with_colleagues_id,other')->findOrFail($user_id);
+        $user=User::select(['id'])->With('mentoreProfile:id,grade_teach_id,user_id,curriculum_id,class_management_id,parent_communication_id,work_life_balance_id,managing_stress_id,conflict_with_colleagues_id,other','mentoreProfile.gradeTeach')->findOrFail($user_id);
 
         if(empty($user)){
             return $this->error($user,'No Data Found',404);
@@ -140,21 +140,30 @@ class MentorController extends Controller
         }
 
          $user_id=auth('api')->user()->id;
-        $user=User::with('mentoreProfile')->findOrFail($user_id);
+        $mentoreProfile=MentorProfile::with('user','curriculum','classManagement','parentCommunication','workLifeBalance','managingStress','conflictWithColleagues')->where('user_id',$user_id)->first();
 
-        if(empty($user)){
-            return $this->error($user,'No user Found',404);
+        if(!$mentoreProfile){
+            return $this->error([],'No user profile Found',404);
         }
-        $user->mentoreProfile->update([
-            'curriculum_id'=>$request->curriculum_id ?? $user->mentoreProfile->curriculum_id,
-            'class_management_id'=>$request->class_management_id ?? $user->mentoreProfile->class_management_id,
-            'parent_communication_id'=>$request->parent_communication_id ?? $user->mentoreProfile->parent_communication_id,
-            'work_life_balance_id'=>$request->work_life_balance_id ?? $user->mentoreProfile->work_life_balance_id,
-            'managing_stress_id'=>$request->managing_stress_id ?? $user->mentoreProfile->managing_stress_id,
-            'conflict_with_colleagues_id'=>$request->conflict_with_colleagues_id ?? $user->mentoreProfile->conflict_with_colleagues_id,
-            'other'=>$request->other ?? $user->mentoreProfile->other,
+
+        $mentoreProfile->update([
+            'curriculum_id'=>$request->curriculum_id ?? $mentoreProfile->curriculum_id,
+            'class_management_id'=>$request->class_management_id ?? $mentoreProfile->class_management_id,
+            'parent_communication_id'=>$request->parent_communication_id ?? $mentoreProfile->parent_communication_id,
+            'work_life_balance_id'=>$request->work_life_balance_id ?? $mentoreProfile->work_life_balance_id,
+            'managing_stress_id'=>$request->managing_stress_id ?? $mentoreProfile->managing_stress_id,
+            'conflict_with_colleagues_id'=>$request->conflict_with_colleagues_id ?? $mentoreProfile->conflict_with_colleagues_id,
+            'other'=>$request->other ?? $mentoreProfile->other,
+        ]);
+        $mentoreProfile->load([
+            'curriculum:id,title',
+            'classManagement:id,title',
+            'parentCommunication:id,title',
+            'workLifeBalance:id,title',
+            'managingStress:id,title',
+            'conflictWithColleagues:id,title',
         ]);
 
-        return $this->success($user,'Mentor Apply filter updated',200);
+        return $this->success($mentoreProfile,'Mentor Apply filter updated',200);
     }
 }

@@ -71,14 +71,20 @@ class MenteeController extends Controller
         }
 
         $user_id=auth('api')->user()->id;
-        $user=User::with('menteeProfile')->findOrFail($user_id);
 
-        $user->menteeProfile()->update([
+        $menteeProfile = MenteeProfile::with('user','gradeTeach')->where('user_id',$user_id)->first();
+
+        if(!$menteeProfile){
+            return $this->error([],'Mentee profile not found',404);
+        }
+
+        $menteeProfile->update([
             'user_id'=> $user_id,
-            'university_name'=>$request->university_name ?? $user->menteeProfile->university_name,
-            'grade_teach_id'=> $request->grade_teach_id ?? $user->menteeProfile->grade_teach_id ,
+            'university_name'=>$request->university_name ?? $menteeProfile->university_name,
+            'grade_teach_id'=> $request->grade_teach_id ?? $menteeProfile->grade_teach_id ,
         ]);
+        $menteeProfile->load(['user:id,name,email,avatar','gradeTeach:id,title']);
 
-        return $this->success($user,'Mentee Professional Information Updated.',200);
+        return $this->success($menteeProfile,'Mentee Professional Information Updated.',200);
     }
 }
