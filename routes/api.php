@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ApplyFilter\ApplyFilterController;
 use App\Http\Controllers\Api\FAQ\FAQController;
 use App\Http\Controllers\Api\Mentee\Booking\BookingController ;
 use App\Http\Controllers\Api\Mentor\Booking\BookingController as MentorBookingController;
@@ -180,7 +181,7 @@ Route::get("/faq", [FAQController::class, 'index'])->name('faq.index');
 
 Route::get('/categories',[CategoryController::class,'index'])->name('category.index');
 
-// Route::get
+Route::get('/get_apply_filter',[ApplyFilterController::class,'index']);
 
 
 
