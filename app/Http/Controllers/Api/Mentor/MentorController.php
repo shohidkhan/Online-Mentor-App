@@ -39,7 +39,7 @@ class MentorController extends Controller
             'grade_teach_id'=>'required|exists:grade_teaches,id',
             'country'=>'required|string',
             'username'=>'required|string',
-            'bio'=>'required|string'
+            'bio'=>'required|string',
         ]);
 
         if ($validator->fails()){
