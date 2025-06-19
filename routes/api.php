@@ -149,26 +149,6 @@ Route::middleware('auth:api')->group(function () {
 
 
 
-//get curriculum data
-Route::get('/curriculum', [CurriculumController::class, 'index'])->name('curriculum.index');
-
-//Get class management data
-Route::get('/class_management', [ClassManagementController::class, 'index'])->name('class_management.index');
-
-//Get parent communication data
-Route::get('/parent_communication', [ParentCommunicationController::class, 'index'])->name('parent_communication.index');
-
-//Get work life balance data
-
-Route::get('/work_life_balance', [WorkLifeBalanceController::class, 'index'])->name('work_life_balance.index');
-
-
-//Get manage stress data
-Route::get('/manage_stress', [ManageStressController::class, 'index'])->name('manage_stress.index');
-
-
-//get conflict with colleague data
-Route::get('/conflict_with_colleague', [ConflictWithColleagueController::class, 'index'])->name('conflict_with_colleague.index');
 
 //get grade teach data
 Route::get('/grade_teach', [GradeTeachController::class, 'index'])->name('grade_teach.index');

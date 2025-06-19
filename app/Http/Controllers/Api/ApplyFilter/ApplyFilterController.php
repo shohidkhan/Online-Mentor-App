@@ -18,7 +18,7 @@ class ApplyFilterController extends Controller
 
 
 
-    public function get_apply_filter(){
+    public function index(){
         $classManagements=ClassManagement::where('status','active')->orderBy('created_at')->get();
         if($classManagements->isEmpty()){
             return $this->error([],'Class management Data not found', 404);
