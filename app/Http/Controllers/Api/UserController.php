@@ -48,9 +48,9 @@ class UserController extends Controller
         $user=User::findOrFail($id);
         $validator = Validator::make($request->all(), [
             'avatar' => 'nullable|image|mimes:jpeg,png,gif|max:5120',
-            'name' => 'nullable|string|max:255',
+            'name' => 'required|string|max:255',
             'email' => [
-                'nullable',
+                'required',
                 'email',
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
