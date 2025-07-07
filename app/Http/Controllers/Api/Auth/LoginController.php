@@ -53,6 +53,7 @@ class LoginController extends Controller
         $validator = Validator::make($request->all(), [
             'email'    => 'required|email',
             'password' => 'required',
+            'role' => 'required'
         ]);
 
         if ($validator->fails()) {
@@ -60,7 +61,7 @@ class LoginController extends Controller
         }
 
 
-        $IsUser=User::Where('email',$request->email)->first();
+        $IsUser=User::Where('email',$request->email)->where('role',$request->role)->first();
 
         // return $IsUser;
         if(!$IsUser){

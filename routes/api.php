@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\ClassManagement\ClassManagementController;
 use App\Http\Controllers\Api\WorkLifeBalance\WorkLifeBalanceController;
 use App\Http\Controllers\Api\ParentCommunication\ParentCommunicationController;
 use App\Http\Controllers\Api\ConflictWithColleague\ConflictWithColleagueController;
+use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\Mentee\HomeController;
 use App\Http\Controllers\Api\Mentee\MenteeController;
 use App\Http\Controllers\Api\Mentee\Review\ReviewController;
@@ -165,3 +166,4 @@ Route::get('/get_apply_filter',[ApplyFilterController::class,'index']);
 
 
 
+Route::get('/page/privacy-and-policy',[DynamicPageController::class, 'privacyAndPolicy']);
